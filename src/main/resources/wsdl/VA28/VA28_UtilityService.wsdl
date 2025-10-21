@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.icoserve.com/VA28_UtilityService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults" targetNamespace="http://www.icoserve.com/VA28_UtilityService"
+	name="VA28_UtilityService">
+
+	<wsdl:documentation>
+		Interface description for the UtilityService of the
+		VA28 release.
+		This services provides utility functions that return
+		information needed for accessing
+		methods of other services. It allows
+		the retrieval of organizational units and their permissions
+		for the
+		user using the webservice api and the retrieval of identification
+		types and their configuration.
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+
+			<xsd:element name="getOrganizationalUnitPermissionsRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitPermissionsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:OrganizationalUnitPermission" minOccurs="0"
+							maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getEntityTypesRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getEntityTypesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:EntityType"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getSitesRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getSitesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getPatientIdAuthoritiesForSiteRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getPatientIdAuthoritiesForSiteResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getVisitIdAuthoritiesForSiteRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getVisitIdAuthoritiesForSiteResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getAccessionNumberAuthoritiesForSiteRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getAccessionNumberAuthoritiesForSiteResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getDomainsRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDomainsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getLdapDomainsRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getLdapDomainsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getLocalUserDomainRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getLocalUserDomainResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getDeletionReasonCommentsRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDeletionReasonCommentsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:DeletionReasonComment"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+
+	<wsdl:message name="getOrganizationalUnitPermissionsRequest">
+		<wsdl:part name="getOrganizationalUnitPermissionsRequest"
+			element="types:getOrganizationalUnitPermissionsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitPermissionsResponse">
+		<wsdl:part name="getOrganizationalUnitPermissionsResponse"
+			element="types:getOrganizationalUnitPermissionsResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getEntityTypesRequest">
+		<wsdl:part name="getEntityTypesRequest" element="types:getEntityTypesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getEntityTypesResponse">
+		<wsdl:part name="getEntityTypesResponse" element="types:getEntityTypesResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getSitesRequest">
+		<wsdl:part name="getSitesRequest" element="types:getSitesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getSitesResponse">
+		<wsdl:part name="getSitesResponse" element="types:getSitesResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getPatientIdAuthoritiesForSiteRequest">
+		<wsdl:part name="getPatientIdAuthoritiesForSiteRequest"
+			element="types:getPatientIdAuthoritiesForSiteRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getPatientIdAuthoritiesForSiteResponse">
+		<wsdl:part name="getPatientIdAuthoritiesForSiteResponse"
+			element="types:getPatientIdAuthoritiesForSiteResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getVisitIdAuthoritiesForSiteRequest">
+		<wsdl:part name="getVisitIdAuthoritiesForSiteRequest"
+			element="types:getVisitIdAuthoritiesForSiteRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getVisitIdAuthoritiesForSiteResponse">
+		<wsdl:part name="getVisitIdAuthoritiesForSiteResponse"
+			element="types:getVisitIdAuthoritiesForSiteResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getAccessionNumberAuthoritiesForSiteRequest">
+		<wsdl:part name="getAccessionNumberAuthoritiesForSiteRequest"
+			element="types:getAccessionNumberAuthoritiesForSiteRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getAccessionNumberAuthoritiesForSiteResponse">
+		<wsdl:part name="getAccessionNumberAuthoritiesForSiteResponse"
+			element="types:getAccessionNumberAuthoritiesForSiteResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getDomainsRequest">
+		<wsdl:part name="getDomainsRequest" element="types:getDomainsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDomainsResponse">
+		<wsdl:part name="getDomainsResponse" element="types:getDomainsResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getLdapDomainsRequest">
+		<wsdl:part name="getLdapDomainsRequest" element="types:getLdapDomainsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getLdapDomainsResponse">
+		<wsdl:part name="getLdapDomainsResponse" element="types:getLdapDomainsResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getLocalUserDomainRequest">
+		<wsdl:part name="getLocalUserDomainRequest" element="types:getLocalUserDomainRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getLocalUserDomainResponse">
+		<wsdl:part name="getLocalUserDomainResponse" element="types:getLocalUserDomainResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="getDeletionReasonCommentsRequest">
+		<wsdl:part name="getDeletionReasonCommentsRequest" element="types:getDeletionReasonCommentsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDeletionReasonCommentsResponse">
+		<wsdl:part name="getDeletionReasonCommentsResponse" element="types:getDeletionReasonCommentsResponse"></wsdl:part>
+	</wsdl:message>
+
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+
+
+	<wsdl:portType name="VA28_UtilityService">
+		<wsdl:operation name="getOrganizationalUnitPermissions">
+			<wsdl:input message="tns:getOrganizationalUnitPermissionsRequest"
+				wsaw:Action="urn:getOrganizationalUnitPermissions"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitPermissionsResponse"
+				wsaw:Action="urn:getOrganizationalUnitPermissions"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitPermissions"></wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getEntityTypes">
+			<wsdl:input message="tns:getEntityTypesRequest"
+				wsaw:Action="urn:getEntityTypes"></wsdl:input>
+			<wsdl:output message="tns:getEntityTypesResponse"
+				wsaw:Action="urn:getEntityTypes"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getEntityTypes"></wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getSites">
+			<wsdl:input message="tns:getSitesRequest" wsaw:Action="urn:getSites"></wsdl:input>
+			<wsdl:output message="tns:getSitesResponse" wsaw:Action="urn:getSites"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getSites"></wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getPatientIdAuthoritiesForSite">
+			<wsdl:input message="tns:getPatientIdAuthoritiesForSiteRequest"
+				wsaw:Action="urn:getPatientIdAuthorities"></wsdl:input>
+			<wsdl:output message="tns:getPatientIdAuthoritiesForSiteResponse"
+				wsaw:Action="urn:getPatientIdAuthorities"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getPatientIdAuthorities"></wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getVisitIdAuthoritiesForSite">
+			<wsdl:input message="tns:getVisitIdAuthoritiesForSiteRequest"
+				wsaw:Action="urn:getVisitIdAuthorities"></wsdl:input>
+			<wsdl:output message="tns:getVisitIdAuthoritiesForSiteResponse"
+				wsaw:Action="urn:getVisitIdAuthorities"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getVisitIdAuthorities"></wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getAccessionNumberAuthoritiesForSite">
+			<wsdl:input message="tns:getAccessionNumberAuthoritiesForSiteRequest"
+				wsaw:Action="urn:getAccessionNumberAuthorities"></wsdl:input>
+			<wsdl:output message="tns:getAccessionNumberAuthoritiesForSiteResponse"
+				wsaw:Action="urn:getAccessionNumberAuthorities"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getAccessionNumberAuthorities"></wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getDomains">
+			<wsdl:input message="tns:getDomainsRequest" wsaw:Action="urn:getDomains"></wsdl:input>
+			<wsdl:output message="tns:getDomainsResponse" wsaw:Action="urn:getDomains"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDomains"></wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getLdapDomains">
+			<wsdl:input message="tns:getLdapDomainsRequest" wsaw:Action="urn:getLdapDomains"></wsdl:input>
+			<wsdl:output message="tns:getLdapDomainsResponse" wsaw:Action="urn:getLdapDomains"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getLdapDomains"></wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getLocalUserDomain">
+			<wsdl:input message="tns:getLocalUserDomainRequest" wsaw:Action="urn:getLocalUserDomain"></wsdl:input>
+			<wsdl:output message="tns:getLocalUserDomainResponse" wsaw:Action="urn:getLocalUserDomain"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getLocalUserDomain"></wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getDeletionReasonComments">
+			<wsdl:input message="tns:getDeletionReasonCommentsRequest" wsaw:Action="urn:getDeletionReasonComments"></wsdl:input>
+			<wsdl:output message="tns:getDeletionReasonCommentsResponse" wsaw:Action="urn:getDeletionReasonComments"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDeletionReasonComments"></wsdl:fault>
+		</wsdl:operation>
+	</wsdl:portType>
+
+
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_UtilityService">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="getOrganizationalUnitPermissions">
+			<soap:operation soapAction="urn:getOrganizationalUnitPermissions"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getEntityTypes">
+			<soap:operation soapAction="urn:getEntityTypes"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getSites">
+			<soap:operation soapAction="urn:getSites"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getPatientIdAuthoritiesForSite">
+			<soap:operation soapAction="urn:getPatientIdAuthoritiesForSite"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getVisitIdAuthoritiesForSite">
+			<soap:operation soapAction="urn:getVisitIdAuthoritiesForSite"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getAccessionNumberAuthoritiesForSite">
+			<soap:operation soapAction="urn:getAccessionNumberAuthoritiesForSite"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	
+		<wsdl:operation name="getDomains">
+			<soap:operation soapAction="urn:getDomains"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getLdapDomains">
+			<soap:operation soapAction="urn:getLdapDomains"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+
+		<wsdl:operation name="getLocalUserDomain">
+			<soap:operation soapAction="urn:getLocalUserDomain"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getDeletionReasonComments">
+			<soap:operation soapAction="getDeletionReasonComments"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+
+	<wsdl:service name="VA28_UtilityService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address location="https://icoadmin/ws_api/services/VA28/UtilityService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

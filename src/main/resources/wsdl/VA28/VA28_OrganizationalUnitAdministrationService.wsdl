@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+	xmlns:tns="http://www.icoserve.com/VA28_OrganizationalUnitAdministrationService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults"
+	targetNamespace="http://www.icoserve.com/VA28_OrganizationalUnitAdministrationService"
+	name="VA28_OrganizationalUnitAdministrationService">
+
+	<wsdl:documentation>
+		Interface description for the
+		OrganizationalUnitAdministrationService of the VA28 release.
+		It
+		provides methods for the administration of organizational units.
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+
+			<xsd:element name="createOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="organizationalUnitInsert" nillable="false"
+							type="types:OrganizationalUnitInsert"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findOrganizationalUnitsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="organizationalUnitSearch" nillable="false"
+							type="types:OrganizationalUnitSearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findOrganizationalUnitsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:OrganizationalUnit" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:OrganizationalUnit"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="organizationalUnitUpdate" nillable="false"
+							type="types:OrganizationalUnitUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="oldName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="newName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitTreeRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="deep" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitTreeResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:OrganizationalUnitTree"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitChildrenRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="deep" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitChildrenResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:OrganizationalUnitTree"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitPathRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitPathResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="createOrganizationalUnitRequest">
+		<wsdl:part name="createOrganizationalUnitRequest" element="types:createOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createOrganizationalUnitResponse">
+		<wsdl:part name="createOrganizationalUnitResponse" element="types:createOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteOrganizationalUnitRequest">
+		<wsdl:part name="deleteOrganizationalUnitRequest" element="types:deleteOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteOrganizationalUnitResponse">
+		<wsdl:part name="deleteOrganizationalUnitResponse" element="types:deleteOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsOrganizationalUnitRequest">
+		<wsdl:part name="existsOrganizationalUnitRequest" element="types:existsOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsOrganizationalUnitResponse">
+		<wsdl:part name="existsOrganizationalUnitResponse" element="types:existsOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findOrganizationalUnitsRequest">
+		<wsdl:part name="findOrganizationalUnitsRequest" element="types:findOrganizationalUnitsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findOrganizationalUnitsResponse">
+		<wsdl:part name="findOrganizationalUnitsResponse" element="types:findOrganizationalUnitsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitRequest">
+		<wsdl:part name="getOrganizationalUnitRequest" element="types:getOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitResponse">
+		<wsdl:part name="getOrganizationalUnitResponse" element="types:getOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateOrganizationalUnitRequest">
+		<wsdl:part name="updateOrganizationalUnitRequest" element="types:updateOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateOrganizationalUnitResponse">
+		<wsdl:part name="updateOrganizationalUnitResponse" element="types:updateOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameOrganizationalUnitRequest">
+		<wsdl:part name="renameOrganizationalUnitRequest" element="types:renameOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameOrganizationalUnitResponse">
+		<wsdl:part name="renameOrganizationalUnitResponse" element="types:renameOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitTreeRequest">
+		<wsdl:part name="getOrganizationalUnitTreeRequest" element="types:getOrganizationalUnitTreeRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitTreeResponse">
+		<wsdl:part name="getOrganizationalUnitTreeResponse" element="types:getOrganizationalUnitTreeResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitChildrenRequest">
+		<wsdl:part name="getOrganizationalUnitChildrenRequest"
+			element="types:getOrganizationalUnitChildrenRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitChildrenResponse">
+		<wsdl:part name="getOrganizationalUnitChildrenResponse"
+			element="types:getOrganizationalUnitChildrenResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitPathRequest">
+		<wsdl:part name="getOrganizationalUnitPathRequest" element="types:getOrganizationalUnitPathRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitPathResponse">
+		<wsdl:part name="getOrganizationalUnitPathResponse" element="types:getOrganizationalUnitPathResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="VA28_OrganizationalUnitAdministrationService">
+		<wsdl:operation name="createOrganizationalUnit">
+			<wsdl:input message="tns:createOrganizationalUnitRequest"
+				wsaw:Action="urn:createOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:createOrganizationalUnitResponse"
+				wsaw:Action="urn:createOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteOrganizationalUnit">
+			<wsdl:input message="tns:deleteOrganizationalUnitRequest"
+				wsaw:Action="urn:deleteOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:deleteOrganizationalUnitResponse"
+				wsaw:Action="urn:deleteOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsOrganizationalUnit">
+			<wsdl:input message="tns:existsOrganizationalUnitRequest"
+				wsaw:Action="urn:existsOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:existsOrganizationalUnitResponse"
+				wsaw:Action="urn:existsOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findOrganizationalUnits">
+			<wsdl:input message="tns:findOrganizationalUnitsRequest"
+				wsaw:Action="urn:findOrganizationalUnits"></wsdl:input>
+			<wsdl:output message="tns:findOrganizationalUnitsResponse"
+				wsaw:Action="urn:findOrganizationalUnits"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findOrganizationalUnits"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnit">
+			<wsdl:input message="tns:getOrganizationalUnitRequest"
+				wsaw:Action="urn:getOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitResponse"
+				wsaw:Action="urn:getOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateOrganizationalUnit">
+			<wsdl:input message="tns:updateOrganizationalUnitRequest"
+				wsaw:Action="urn:updateOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:updateOrganizationalUnitResponse"
+				wsaw:Action="urn:updateOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameOrganizationalUnit">
+			<wsdl:input message="tns:renameOrganizationalUnitRequest"
+				wsaw:Action="urn:renameOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:renameOrganizationalUnitResponse"
+				wsaw:Action="urn:renameOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renameOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitTree">
+			<wsdl:input message="tns:getOrganizationalUnitTreeRequest"
+				wsaw:Action="urn:getOrganizationalUnitTree"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitTreeResponse"
+				wsaw:Action="urn:getOrganizationalUnitTree"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitTree"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitChildren">
+			<wsdl:input message="tns:getOrganizationalUnitChildrenRequest"
+				wsaw:Action="urn:getOrganizationalUnitChildren"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitChildrenResponse"
+				wsaw:Action="urn:getOrganizationalUnitChildren"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitChildren"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitPath">
+			<wsdl:input message="tns:getOrganizationalUnitPathRequest"
+				wsaw:Action="urn:getOrganizationalUnitPath"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitPathResponse"
+				wsaw:Action="urn:getOrganizationalUnitPath"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitPath"></wsdl:fault>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding"
+		type="tns:VA28_OrganizationalUnitAdministrationService">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="createOrganizationalUnit">
+			<soap:operation soapAction="urn:createOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteOrganizationalUnit">
+			<soap:operation soapAction="urn:deleteOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsOrganizationalUnit">
+			<soap:operation soapAction="urn:existsOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findOrganizationalUnits">
+			<soap:operation soapAction="urn:findOrganizationalUnits"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnit">
+			<soap:operation soapAction="urn:getOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateOrganizationalUnit">
+			<soap:operation soapAction="urn:updateOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameOrganizationalUnit">
+			<soap:operation soapAction="urn:renameOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitTree">
+			<soap:operation soapAction="urn:getOrganizationalUnitTree"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitChildren">
+			<soap:operation soapAction="urn:getOrganizationalUnitChildren"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitPath">
+			<soap:operation soapAction="urn:getOrganizationalUnitPath"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_OrganizationalUnitAdministrationService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address
+				location="https://icoadmin/ws_api/services/VA28/OrganizationalUnitAdministrationService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

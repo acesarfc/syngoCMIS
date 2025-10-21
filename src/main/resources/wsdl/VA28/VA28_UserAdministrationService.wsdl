@@ -1,0 +1,1132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.icoserve.com/VA28_UserAdministrationService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults" targetNamespace="http://www.icoserve.com/VA28_UserAdministrationService"
+	name="VA28_UserAdministrationService">
+
+	<wsdl:documentation>
+		Interface description for the
+		UserAdministrationService of the VA28 release.
+		This services provides
+		methods for the administration of users of the AIM.
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+
+			<xsd:element name="WsFault" type="faults:WsFault" />
+		</xsd:schema>
+
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+
+			<xsd:element name="createUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="userInsert" nillable="false"
+							type="types:UserInsert" />
+						<xsd:element name="password" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="deleteUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="findUsersRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="userSearch" nillable="false"
+							type="types:UserSearch" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findUsersResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:User"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getOrganizationalUnitsForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="considerChildOrganizantionalUnits"
+							nillable="false" type="xsd:boolean" />
+						<xsd:element name="considerParentUsers" nillable="false"
+							type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitsForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:OrganizationalUnit" minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getRolesRequest">
+				<xsd:complexType>
+					<xsd:sequence />
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getRolesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Role"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:User" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="renameUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="newLogin" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="setPasswordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="password" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="setPasswordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="updateUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="userUpdate" nillable="false"
+							type="types:UserUpdate" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="userExistsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="userExistsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="setUserExternallyManagedRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="externalDomain" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="setUserExternallyManagedResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="setUserInternallyManagedRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="password" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="setUserInternallyManagedResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+
+			<xsd:element name="getUsersForOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string" />
+						<xsd:element name="considerChildOrganizationalUnits"
+							nillable="false" type="xsd:boolean" />
+						<xsd:element name="considerInheritedUsers" nillable="false"
+							type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getUsersForOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:User"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="removeAllOrganizationalUnitRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeAllOrganizationalUnitRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="setOrganizationalUnitRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string" />
+						<xsd:element name="roleNames" nillable="false" type="xsd:string"
+							minOccurs="1" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="setOrganizationalUnitRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getOrganizationalUnitRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getEntityTypeRoleNamesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="entityTypeName" nillable="false"
+							type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getEntityTypeRoleNamesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="setEntityTypeRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="entityTypeName" nillable="false"
+							type="xsd:string" />
+						<xsd:element name="roleNames" nillable="false" type="xsd:string"
+							minOccurs="1" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="setEntityTypeRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="removeAllEntityTypeRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="entityTypeName" nillable="false"
+							type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeAllEntityTypeRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="entityTypeNamesForUserLoginRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="considerParentUsers" nillable="false"
+							type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="entityTypeNamesForUserLoginResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="getGlobalRoleNamesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGlobalRoleNamesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="setGlobalRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+						<xsd:element name="roleNames" nillable="false" type="xsd:string"
+							minOccurs="1" maxOccurs="unbounded" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="setGlobalRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			
+			<xsd:element name="removeAllGlobalRolesForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string" />
+						<xsd:element name="domain" nillable="false" type="xsd:string" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeAllGlobalRolesForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean" />
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	
+	<wsdl:message name="createUserRequest">
+		<wsdl:part name="createUserRequest" element="types:createUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="createUserResponse">
+		<wsdl:part name="createUserResponse" element="types:createUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="deleteUserRequest">
+		<wsdl:part name="deleteUserRequest" element="types:deleteUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="deleteUserResponse">
+		<wsdl:part name="deleteUserResponse" element="types:deleteUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="findUsersRequest">
+		<wsdl:part name="findUsersRequest" element="types:findUsersRequest" />
+	</wsdl:message>
+	<wsdl:message name="findUsersResponse">
+		<wsdl:part name="findUsersResponse" element="types:findUsersResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="getOrganizationalUnitsForUserRequest">
+		<wsdl:part name="getOrganizationalUnitsForUserRequest"
+			element="types:getOrganizationalUnitsForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitsForUserResponse">
+		<wsdl:part name="getOrganizationalUnitsForUserResponse"
+			element="types:getOrganizationalUnitsForUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="getRolesRequest">
+		<wsdl:part name="getRolesRequest" element="types:getRolesRequest" />
+	</wsdl:message>
+	<wsdl:message name="getRolesResponse">
+		<wsdl:part name="getRolesResponse" element="types:getRolesResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="getUserRequest">
+		<wsdl:part name="getUserRequest" element="types:getUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="getUserResponse">
+		<wsdl:part name="getUserResponse" element="types:getUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="renameUserRequest">
+		<wsdl:part name="renameUserRequest" element="types:renameUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="renameUserResponse">
+		<wsdl:part name="renameUserResponse" element="types:renameUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="setPasswordRequest">
+		<wsdl:part name="setPasswordRequest" element="types:setPasswordRequest" />
+	</wsdl:message>
+	<wsdl:message name="setPasswordResponse">
+		<wsdl:part name="setPasswordResponse" element="types:setPasswordResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="updateUserRequest">
+		<wsdl:part name="updateUserRequest" element="types:updateUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="updateUserResponse">
+		<wsdl:part name="updateUserResponse" element="types:updateUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="userExistsRequest">
+		<wsdl:part name="userExistsRequest" element="types:userExistsRequest" />
+	</wsdl:message>
+	<wsdl:message name="userExistsResponse">
+		<wsdl:part name="userExistsResponse" element="types:userExistsResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="setUserExternallyManagedRequest">
+		<wsdl:part name="setUserExternallyManagedRequest" element="types:setUserExternallyManagedRequest" />
+	</wsdl:message>
+	<wsdl:message name="setUserExternallyManagedResponse">
+		<wsdl:part name="setUserExternallyManagedResponse" element="types:setUserExternallyManagedResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="setUserInternallyManagedRequest">
+		<wsdl:part name="setUserInternallyManagedRequest" element="types:setUserInternallyManagedRequest" />
+	</wsdl:message>
+	<wsdl:message name="setUserInternallyManagedResponse">
+		<wsdl:part name="setUserInternallyManagedResponse" element="types:setUserInternallyManagedResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="getUsersForOrganizationalUnitRequest">
+		<wsdl:part name="getUsersForOrganizationalUnitRequest"
+			element="types:getUsersForOrganizationalUnitRequest" />
+	</wsdl:message>
+	<wsdl:message name="getUsersForOrganizationalUnitResponse">
+		<wsdl:part name="getUsersForOrganizationalUnitResponse"
+			element="types:getUsersForOrganizationalUnitResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="removeAllOrganizationalUnitRolesForUserRequest">
+		<wsdl:part name="removeAllOrganizationalUnitRolesForUserRequest"
+			element="types:removeAllOrganizationalUnitRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="removeAllOrganizationalUnitRolesForUserResponse">
+		<wsdl:part name="removeAllOrganizationalUnitRolesForUserResponse"
+			element="types:removeAllOrganizationalUnitRolesForUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="setOrganizationalUnitRolesForUserRequest">
+		<wsdl:part name="setOrganizationalUnitRolesForUserRequest"
+			element="types:setOrganizationalUnitRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="setOrganizationalUnitRolesForUserResponse">
+		<wsdl:part name="setOrganizationalUnitRolesForUserResponse"
+			element="types:setOrganizationalUnitRolesForUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="getOrganizationalUnitRolesForUserRequest">
+		<wsdl:part name="getOrganizationalUnitRolesForUserRequest"
+			element="types:getOrganizationalUnitRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitRolesForUserResponse">
+		<wsdl:part name="getOrganizationalUnitRolesForUserResponse"
+			element="types:getOrganizationalUnitRolesForUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="getEntityTypeRoleNamesForUserRequest">
+		<wsdl:part name="getEntityTypeRoleNamesForUserRequest"
+			element="types:getEntityTypeRoleNamesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="getEntityTypeRoleNamesForUserResponse">
+		<wsdl:part name="getEntityTypeRoleNamesForUserResponse"
+			element="types:getEntityTypeRoleNamesForUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="setEntityTypeRolesForUserRequest">
+		<wsdl:part name="setEntityTypeRolesForUserRequest" element="types:setEntityTypeRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="setEntityTypeRolesForUserResponse">
+		<wsdl:part name="setEntityTypeRolesForUserResponse" element="types:setEntityTypeRolesForUserResponse" />
+	</wsdl:message>
+
+	<wsdl:message name="removeAllEntityTypeRolesForUserRequest">
+		<wsdl:part name="removeAllEntityTypeRolesForUserRequest"
+			element="types:removeAllEntityTypeRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="removeAllEntityTypeRolesForUserResponse">
+		<wsdl:part name="removeAllEntityTypeRolesForUserResponse"
+			element="types:removeAllEntityTypeRolesForUserResponse" />
+	</wsdl:message>
+	
+	<wsdl:message name="entityTypeNamesForUserLoginRequest">
+		<wsdl:part name="entityTypeNamesForUserLoginRequest"
+			element="types:entityTypeNamesForUserLoginRequest" />
+	</wsdl:message>
+	<wsdl:message name="entityTypeNamesForUserLoginResponse">
+		<wsdl:part name="entityTypeNamesForUserLoginResponse"
+			element="types:entityTypeNamesForUserLoginResponse" />
+	</wsdl:message>
+	
+	<wsdl:message name="getGlobalRoleNamesForUserRequest">
+		<wsdl:part name="getGlobalRoleNamesForUserRequest" element="types:getGlobalRoleNamesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="getGlobalRoleNamesForUserResponse">
+		<wsdl:part name="getGlobalRoleNamesForUserResponse" element="types:getGlobalRoleNamesForUserResponse" />
+	</wsdl:message>
+	
+	<wsdl:message name="setGlobalRolesForUserRequest">
+		<wsdl:part name="setGlobalRolesForUserRequest" element="types:setGlobalRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="setGlobalRolesForUserResponse">
+		<wsdl:part name="setGlobalRolesForUserResponse" element="types:setGlobalRolesForUserResponse" />
+	</wsdl:message>
+	
+	<wsdl:message name="removeAllGlobalRolesForUserRequest">
+		<wsdl:part name="removeAllGlobalRolesForUserRequest"
+			element="types:removeAllGlobalRolesForUserRequest" />
+	</wsdl:message>
+	<wsdl:message name="removeAllGlobalRolesForUserResponse">
+		<wsdl:part name="removeAllGlobalRolesForUserResponse"
+			element="types:removeAllGlobalRolesForUserResponse" />
+	</wsdl:message>
+	
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault" />
+	</wsdl:message>
+	
+	<wsdl:portType name="VA28_UserAdministrationService">
+		<wsdl:operation name="createUser">
+			<wsdl:input message="tns:createUserRequest" wsaw:Action="urn:createUser" />
+			<wsdl:output message="tns:createUserResponse"
+				wsaw:Action="urn:createUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="deleteUser">
+			<wsdl:input message="tns:deleteUserRequest" wsaw:Action="urn:deleteUser" />
+			<wsdl:output message="tns:deleteUserResponse"
+				wsaw:Action="urn:deleteUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="findUsers">
+			<wsdl:input message="tns:findUsersRequest" wsaw:Action="urn:findUsers" />
+			<wsdl:output message="tns:findUsersResponse" wsaw:Action="urn:findUsers" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findUsers" />
+		</wsdl:operation>
+
+		<wsdl:operation name="getOrganizationalUnitsForUser">
+			<wsdl:input message="tns:getOrganizationalUnitsForUserRequest"
+				wsaw:Action="urn:getOrganizationalUnitsForUser" />
+			<wsdl:output message="tns:getOrganizationalUnitsForUserResponse"
+				wsaw:Action="urn:getOrganizationalUnitsForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitsForUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="getRoles">
+			<wsdl:input message="tns:getRolesRequest" wsaw:Action="urn:getRoles" />
+			<wsdl:output message="tns:getRolesResponse" wsaw:Action="urn:getRoles" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getRoles" />
+		</wsdl:operation>
+
+		<wsdl:operation name="getUser">
+			<wsdl:input message="tns:getUserRequest" wsaw:Action="urn:getUser" />
+			<wsdl:output message="tns:getUserResponse" wsaw:Action="urn:getUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="renameUser">
+			<wsdl:input message="tns:renameUserRequest" wsaw:Action="urn:renameUser" />
+			<wsdl:output message="tns:renameUserResponse"
+				wsaw:Action="urn:renameUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renameUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="setPassword">
+			<wsdl:input message="tns:setPasswordRequest" wsaw:Action="urn:setPassword" />
+			<wsdl:output message="tns:setPasswordResponse"
+				wsaw:Action="urn:setPassword" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:setPassword" />
+		</wsdl:operation>
+
+		<wsdl:operation name="updateUser">
+			<wsdl:input message="tns:updateUserRequest" wsaw:Action="urn:updateUser" />
+			<wsdl:output message="tns:updateUserResponse"
+				wsaw:Action="urn:updateUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="userExists">
+			<wsdl:input message="tns:userExistsRequest" wsaw:Action="urn:userExists" />
+			<wsdl:output message="tns:userExistsResponse"
+				wsaw:Action="urn:userExists" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:userExists" />
+		</wsdl:operation>
+
+		<wsdl:operation name="setUserExternallyManaged">
+			<wsdl:input message="tns:setUserExternallyManagedRequest"
+				wsaw:Action="urn:setUserExternallyManaged" />
+			<wsdl:output message="tns:setUserExternallyManagedResponse"
+				wsaw:Action="urn:setUserExternallyManaged" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:setUserExternallyManaged" />
+		</wsdl:operation>
+
+		<wsdl:operation name="setUserInternallyManaged">
+			<wsdl:input message="tns:setUserInternallyManagedRequest"
+				wsaw:Action="urn:setUserInternallyManaged" />
+			<wsdl:output message="tns:setUserInternallyManagedResponse"
+				wsaw:Action="urn:setUserInternallyManaged" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:setUserInternallyManaged" />
+		</wsdl:operation>
+
+		<wsdl:operation name="getUsersForOrganizationalUnit">
+			<wsdl:input message="tns:getUsersForOrganizationalUnitRequest"
+				wsaw:Action="urn:getUsersForOrganizationalUnit" />
+			<wsdl:output message="tns:getUsersForOrganizationalUnitResponse"
+				wsaw:Action="urn:getUsersForOrganizationalUnit" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getUsersForOrganizationalUnit" />
+		</wsdl:operation>
+
+		<wsdl:operation name="removeAllOrganizationalUnitRolesForUser">
+			<wsdl:input message="tns:removeAllOrganizationalUnitRolesForUserRequest"
+				wsaw:Action="urn:removeAllOrganizationalUnitRolesForUser" />
+			<wsdl:output message="tns:removeAllOrganizationalUnitRolesForUserResponse"
+				wsaw:Action="urn:removeAllOrganizationalUnitRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:removeAllOrganizationalUnitRolesForUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="setOrganizationalUnitRolesForUser">
+			<wsdl:input message="tns:setOrganizationalUnitRolesForUserRequest"
+				wsaw:Action="urn:setOrganizationalUnitRolesForUser" />
+			<wsdl:output message="tns:setOrganizationalUnitRolesForUserResponse"
+				wsaw:Action="urn:setOrganizationalUnitRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:setOrganizationalUnitRolesForUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="getOrganizationalUnitRolesForUser">
+			<wsdl:input message="tns:getOrganizationalUnitRolesForUserRequest"
+				wsaw:Action="urn:getOrganizationalUnitRolesForUser" />
+			<wsdl:output message="tns:getOrganizationalUnitRolesForUserResponse"
+				wsaw:Action="urn:getOrganizationalUnitRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitRolesForUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="getEntityTypeRoleNamesForUser">
+			<wsdl:input message="tns:getEntityTypeRoleNamesForUserRequest"
+				wsaw:Action="urn:getEntityTypeRoleNamesForUser" />
+			<wsdl:output message="tns:getEntityTypeRoleNamesForUserResponse"
+				wsaw:Action="urn:urn:getEntityTypeRoleNamesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getEntityTypeRoleNamesForUser" />
+		</wsdl:operation>
+
+		<wsdl:operation name="setEntityTypeRolesForUser">
+			<wsdl:input message="tns:setEntityTypeRolesForUserRequest"
+				wsaw:Action="urn:setEntityTypeRolesForUser" />
+			<wsdl:output message="tns:setEntityTypeRolesForUserResponse"
+				wsaw:Action="urn:setEntityTypeRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:setEntityTypeRolesForUser" />
+		</wsdl:operation>
+		
+		<wsdl:operation name="removeAllEntityTypeRolesForUser">
+			<wsdl:input message="tns:removeAllEntityTypeRolesForUserRequest"
+				wsaw:Action="urn:removeAllEntityTypeRolesForUser" />
+			<wsdl:output message="tns:removeAllEntityTypeRolesForUserResponse"
+				wsaw:Action="urn:removeAllEntityTypeRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:removeAllEntityTypeRolesForUser" />
+		</wsdl:operation>
+		
+		<wsdl:operation name="entityTypeNamesForUserLogin">
+			<wsdl:input message="tns:entityTypeNamesForUserLoginRequest"
+				wsaw:Action="urn:entityTypeNamesForUserLogin" />
+			<wsdl:output message="tns:entityTypeNamesForUserLoginResponse"
+				wsaw:Action="urn:entityTypeNamesForUserLogin" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:entityTypeNamesForUserLogin" />
+		</wsdl:operation>
+		
+		<wsdl:operation name="getGlobalRoleNamesForUser">
+			<wsdl:input message="tns:getGlobalRoleNamesForUserRequest"
+				wsaw:Action="urn:getGlobalRoleNamesForUser" />
+			<wsdl:output message="tns:getGlobalRoleNamesForUserResponse"
+				wsaw:Action="urn:getGlobalRoleNamesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getGlobalRoleNamesForUser" />
+		</wsdl:operation>
+		
+		<wsdl:operation name="setGlobalRolesForUser">
+			<wsdl:input message="tns:setGlobalRolesForUserRequest"
+				wsaw:Action="urn:setGlobalRolesForUser" />
+			<wsdl:output message="tns:setGlobalRolesForUserResponse"
+				wsaw:Action="urn:setGlobalRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:setGlobalRolesForUser" />
+		</wsdl:operation>
+		
+		<wsdl:operation name="removeAllGlobalRolesForUser">
+			<wsdl:input message="tns:removeAllGlobalRolesForUserRequest"
+				wsaw:Action="urn:removeAllGlobalRolesForUser" />
+			<wsdl:output message="tns:removeAllGlobalRolesForUserResponse"
+				wsaw:Action="urn:removeAllGlobalRolesForUser" />
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:removeAllGlobalRolesForUser" />
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_UserAdministrationService">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="createUser">
+			<soap:operation soapAction="urn:createUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="deleteUser">
+			<soap:operation soapAction="urn:deleteUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="findUsers">
+			<soap:operation soapAction="urn:findUsers" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getOrganizationalUnitsForUser">
+			<soap:operation soapAction="urn:getOrganizationalUnitsForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getRoles">
+			<soap:operation soapAction="urn:getRoles" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getUser">
+			<soap:operation soapAction="urn:getUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="renameUser">
+			<soap:operation soapAction="urn:renameUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="setPassword">
+			<soap:operation soapAction="urn:setPassword" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="updateUser">
+			<soap:operation soapAction="urn:updateUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="userExists">
+			<soap:operation soapAction="urn:userExists" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="setUserExternallyManaged">
+			<soap:operation soapAction="urn:setUserExternallyManaged" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="setUserInternallyManaged">
+			<soap:operation soapAction="urn:setUserInternallyManaged" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getUsersForOrganizationalUnit">
+			<soap:operation soapAction="urn:getUsersForOrganizationalUnit" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="removeAllOrganizationalUnitRolesForUser">
+			<soap:operation soapAction="urn:removeAllOrganizationalUnitRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="setOrganizationalUnitRolesForUser">
+			<soap:operation soapAction="urn:setOrganizationalUnitRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getOrganizationalUnitRolesForUser">
+			<soap:operation soapAction="urn:getOrganizationalUnitRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getEntityTypeRoleNamesForUser">
+			<soap:operation soapAction="urn:getEntityTypeRoleNamesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="setEntityTypeRolesForUser">
+			<soap:operation soapAction="urn:setEntityTypeRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="removeAllEntityTypeRolesForUser">
+			<soap:operation soapAction="urn:removeAllEntityTypeRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="entityTypeNamesForUserLogin">
+			<soap:operation soapAction="urn:entityTypeNamesForUserLogin" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="getGlobalRoleNamesForUser">
+			<soap:operation soapAction="urn:getGlobalRoleNamesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="setGlobalRolesForUser">
+			<soap:operation soapAction="urn:setGlobalRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		
+		<wsdl:operation name="removeAllGlobalRolesForUser">
+			<soap:operation soapAction="urn:removeAllGlobalRolesForUser" />
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_UserAdministrationService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address
+				location="https://icoadmin/ws_api/services/VA28/UsereAdministrationService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

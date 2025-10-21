@@ -1,0 +1,1002 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+	xmlns:types="http://www.icoserve.com/types" 
+	targetNamespace="http://www.icoserve.com/types"
+	elementFormDefault="qualified">
+	<annotation>
+		<documentation>
+			Defines the types used in the webservice_api WSDLs of
+			the	Release VA28.
+		</documentation>
+	</annotation>
+	<complexType name="Attachment">
+		<sequence>
+			<element name="data" nillable="false" type="base64Binary"></element>
+			<element name="extension" nillable="false" type="string"></element>
+			<element name="fileName" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="AuditInformation">
+		<sequence>
+			<element name="auditTrailId" nillable="false" type="string"></element>
+			<element name="mainMessage" nillable="false" type="boolean"></element>
+			<element name="hostName" nillable="false" type="string"></element>
+			<element name="projectName" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Catalog">
+		<sequence>
+			<element name="deprecated" nillable="false" type="boolean"></element>
+			<element name="name" nillable="false" type="string"></element>
+			<element name="openEnded" nillable="false" type="boolean"></element>
+			<element name="refCount" nillable="false" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="CatalogInsert">
+		<sequence>
+			<element name="openEnded" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="CatalogSearch">
+		<sequence>
+			<element name="name" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="CatalogUpdate">
+		<sequence>
+			<element name="openEnded" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DeletionReasonComment">
+		<sequence>
+			<element name="deletionReason" nillable="false" type="string"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="insertionDate" nillable="true" type="dateTime"></element>
+			<element name="modificationDate" nillable="true" type="dateTime"></element>
+			<element name="name" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomDocumentFuzzySearch">
+		<sequence>
+			<element name="dicomStudyFuzzySearch" nillable="true" type="types:DicomStudyFuzzySearch"></element>
+			<element name="documentFuzzySearch" nillable="false" type="types:DocumentFuzzySearch"></element>
+			<element name="keywordFuzzySearches" nillable="true" type="types:KeywordFuzzySearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="keywordSearches" nillable="true" type="types:KeywordSearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="maximumResults" nillable="true" type="long"></element>
+			<element name="patientFuzzySearch" nillable="true" type="types:PatientFuzzySearch"></element>
+			<element name="visitFuzzySearch" nillable="true" type="types:VisitFuzzySearch"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomDocumentFuzzySearchResult">
+		<sequence>
+			<element name="dicomStudy" nillable="false" type="types:DicomStudy"></element>
+			<element name="document" nillable="false" type="types:Document"></element>
+			<element name="documentLtaState" nillable="false" type="types:DocumentLtaState"></element>
+			<element name="keywordInformations" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="organizationalUnit" nillable="false" type="types:OrganizationalUnit"></element>
+			<element name="patient" nillable="false" type="types:Patient"></element>
+			<element name="visit" nillable="true" type="types:Visit"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomImage">
+		<sequence>
+			<element name="acquisitionNumber" nillable="true" type="string"></element>
+			<element name="archiveItemName" nillable="true" type="string"></element>
+			<element name="bitsAllocated" nillable="true" type="int"></element>
+			<element name="bitsStored" nillable="true" type="int"></element>
+			<element name="columns" nillable="true" type="int"></element>
+			<element name="dicomSeriesPk" nillable="false" type="long"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="imageOrientationPatient" nillable="true" type="string"></element>
+			<element name="imagePositionPatient" nillable="true" type="string"></element>
+			<element name="imageType" nillable="true" type="string"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="instanceNumber" nillable="true" type="string"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="numberOfFrames" nillable="true" type="string"></element>
+			<element name="openVnaArchivingRequests" nillable="false" type="long"></element>
+			<element name="openVnaVerificationRequests" nillable="false" type="long"></element>
+			<element name="photometricInterpretation" nillable="true" type="string"></element>
+			<element name="rows" nillable="true" type="int"></element>
+			<element name="samplesPerPixel" nillable="true" type="int"></element>
+			<element name="sliceLocation" nillable="true" type="string"></element>
+			<element name="sopClassUid" nillable="false" type="string"></element>
+			<element name="sopInstanceUid" nillable="false" type="string"></element>
+			<element name="specificCharacterSet" nillable="true" type="string"></element>
+			<element name="tags" nillable="true" type="string"></element>
+			<element name="transferSyntaxUid" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomImageKeywords">
+		<sequence>
+			<element name="dicomImagePk" nillable="false" type="long"></element>
+			<element name="keywordInformation" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomImageUpdate">
+		<sequence>
+		</sequence>
+	</complexType>
+	<complexType name="DicomImportResult">
+		<sequence>
+			<element name="dicomImagePk" nillable="false" type="long"></element>
+			<element name="dicomSeriesPk" nillable="false" type="long"></element>
+			<element name="documentPk" nillable="false" type="long"></element>
+			<element name="entityPk" nillable="true" type="long"></element>
+			<element name="patientPk" nillable="true" type="long"></element>
+			<element name="referencePointer" nillable="false" type="string"></element>
+			<element name="visitPk" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomManipulationAttributes">
+		<sequence>
+			<element name="anonymize" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="annotation" nillable="true" type="string" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="charset" nillable="true" type="string" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="columns" nillable="true" type="int" minOccurs="0"></element>
+			<element name="contentType" nillable="true" type="string"></element>
+			<element name="dicomDump" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="flipH" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="flipV" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="frameNumber" nillable="true" type="int" minOccurs="0"></element>
+			<element name="imageQuality" nillable="true" type="double" minOccurs="0"></element>
+			<element name="invert" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="region" nillable="true" type="double" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="rotate" nillable="true" type="double" minOccurs="0"></element>
+			<element name="rows" nillable="true" type="int" minOccurs="0"></element>
+			<element name="presentationUID" nillable="true" type="string"></element>
+			<element name="presentationSeriesUID" nillable="true" type="string"></element>
+			<element name="showAnnotations" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="showOrientation" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="showOverlay" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="textSize" nillable="true" type="int" minOccurs="0"></element>
+			<element name="transferSyntax" nillable="true" type="string"></element>
+			<element name="windowCenter" nillable="true" type="double" minOccurs="0"></element>
+			<element name="windowWidth" nillable="true" type="double" minOccurs="0"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomSeries">
+		<sequence>
+			<element name="archiveContainerName" nillable="false" type="string"></element>
+			<element name="bodyPartExamined" nillable="true" type="string"></element>
+			<element name="creationDate" nillable="true" type="dateTime"></element>
+			<element name="dicomStudyPk" nillable="false" type="long"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="imagesVnaOffline" nillable="true" type="long"></element>
+			<element name="imagesVnaOnline" nillable="true" type="long"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="institutionName" nillable="true" type="string"></element>
+			<element name="institutionalDepartmentName" nillable="true" type="string"></element>
+			<element name="manufacturer" nillable="true" type="string"></element>
+			<element name="manufacturerModelName" nillable="true" type="string"></element>
+			<element name="modality" nillable="true" type="string"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="numImages" nillable="false" type="int"></element>
+			<element name="openVnaArchivingRequests" nillable="false" type="long"></element>
+			<element name="openVnaVerificationRequests" nillable="false" type="long"></element>
+			<element name="operatorsName" nillable="true" type="string"></element>
+			<element name="performingPhysicianName" nillable="true" type="string"></element>
+			<element name="ppsEndDate" nillable="true" type="dateTime"></element>
+			<element name="ppsStartDate" nillable="true" type="dateTime"></element>
+			<element name="requestedProcedureId" nillable="true" type="string"></element>
+			<element name="seriesDescription" nillable="true" type="string"></element>
+			<element name="seriesInstanceUid" nillable="false" type="string"></element>
+			<element name="seriesNumber" nillable="true" type="string"></element>
+			<element name="stationName" nillable="true" type="string"></element>
+			<element name="tags" nillable="true" type="string"></element>
+			<element name="thumbnailPurgingStatus" nillable="true" type="long"></element>
+			<element name="vna" nillable="true" type="string"></element>
+			<element name="vnaRestoreDate" nillable="true" type="dateTime"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomSeriesKeywords">
+		<sequence>
+			<element name="dicomSeriesPk" nillable="false" type="long"></element>
+			<element name="keywordInformation" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomSeriesUpdate">
+		<sequence>
+			<element name="bodyPartExamined" nillable="true" type="string"></element>
+			<element name="creationDate" nillable="true" type="dateTime"></element>
+			<element name="institutionalDepartmentName" nillable="true" type="string"></element>
+			<element name="institutionName" nillable="true" type="string"></element>
+			<element name="operatorsName" nillable="true" type="string"></element>
+			<element name="performingPhysicianName" nillable="true" type="string"></element>
+			<element name="requestedProcedureId" nillable="true" type="string"></element>
+			<element name="seriesDescription" nillable="true" type="string"></element>
+			<element name="seriesNumber" nillable="true" type="string"></element>
+			<element name="stationName" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomStudy">
+		<sequence>
+			<element name="allModalities" nillable="true" type="string"></element>
+			<element name="calledAet" nillable="true" type="string"></element>
+			<element name="callingAet" nillable="true" type="string"></element>
+			<element name="callingHost" nillable="true" type="string"></element>
+			<element name="documentPk" nillable="false" type="long"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="nameOfPhysiciansReadingStudy" nillable="true" type="string"></element>
+			<element name="numImages" nillable="false" type="int"></element>
+			<element name="numSeries" nillable="false" type="int"></element>
+			<element name="physiciansOfRecord" nillable="true" type="string"></element>
+			<element name="referringPhysicianName" nillable="true" type="string"></element>
+			<element name="studyId" nillable="true" type="string"></element>
+			<element name="studyInstanceUid" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomStudyFuzzySearch">
+		<sequence>
+			<element name="modalities" nillable="true" type="string" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="referringPhysicianName" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomStudyUpdate">
+		<sequence>
+			<element name="nameOfPhysiciansReadingStudy" nillable="true" type="string"></element>
+			<element name="referringPhysicianName" nillable="true" type="string"></element>
+			<element name="studyId" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DicomStudyKeywords">
+		<sequence>
+			<element name="dicomStudyPk" nillable="false" type="long"></element>
+			<element name="keywordInformation" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Document">
+		<sequence>
+			<element name="accessionNumber" nillable="true" type="string"></element>
+			<element name="accessionNumberAuthority" nillable="true" type="string"></element>
+			<element name="creationDate" nillable="true" type="dateTime"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="dicomDocument" nillable="false" type="boolean"></element>
+			<element name="entityPk" nillable="true" type="long"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="instanceUid" nillable="false" type="string"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="organizationalUnitName" nillable="false" type="string"></element>
+			<element name="patientPk" nillable="true" type="long"></element>
+			<element name="referencePointer" nillable="false" type="string"></element>
+			<element name="visitPk" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DocumentFuzzySearch">
+		<sequence>
+			<element name="accessionNumber" nillable="true" type="string"></element>
+			<element name="accessionNumberAuthorities" nillable="true" type="string" minOccurs="1" maxOccurs="unbounded"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="documentCreatedWhenFrom" nillable="true" type="dateTime"></element>
+			<element name="documentCreatedWhenTo" nillable="true" type="dateTime"></element>
+			<element name="instanceUid" nillable="true" type="string"></element>
+			<element name="modificationDateFrom" nillable="true" type="dateTime"></element>
+			<element name="modificationDateTo" nillable="true" type="dateTime"></element>
+			<element name="organizationalUnitNames" nillable="false" type="string" minOccurs="1" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DocumentInfo">
+		<sequence>
+			<element name="accessionNumber" nillable="true" type="string"></element>
+			<element name="accessionNumberAuthority" nillable="true" type="string"></element>
+			<element name="creationTimestamp" nillable="true" type="dateTime"></element>
+			<element name="description" nillable="true" type="string"></element>
+		</sequence>	
+	</complexType>
+	<complexType name="DocumentLtaState">
+		<sequence>
+			<element name="documentRestoreState" nillable="false" type="int"></element>
+			<element name="online" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="DocumentUpdate">
+		<sequence>
+			<element name="accessionNumber" nillable="true" type="string"></element>
+			<element name="accessionNumberAuthority" nillable="true" type="string"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="documentCreatedWhen" nillable="true" type="dateTime"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Entity">
+		<sequence>
+			<element name="entityTypeName" nillable="false" type="string"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="identifier01" nillable="false" type="string"></element>
+			<element name="identifier02" nillable="true" type="string"></element>
+			<element name="identifier03" nillable="true" type="string"></element>
+			<element name="identifier04" nillable="true" type="string"></element>
+			<element name="identifier05" nillable="true" type="string"></element>
+			<element name="identifier06" nillable="true" type="string"></element>
+			<element name="identifier07" nillable="true" type="string"></element>
+			<element name="identifier08" nillable="true" type="string"></element>
+			<element name="identifier09" nillable="true" type="string"></element>
+			<element name="identifier10" nillable="true" type="string"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="numberOfDicomStudies" nillable="false" type="int"></element>
+			<element name="numberOfGenericContainers" nillable="false" type="int"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityDescription">
+		<sequence>
+			<element name="dataType" nillable="false" type="string"></element>
+			<element name="defaultValue" nillable="true" type="string"></element>
+			<element name="labels" nillable="false" type="types:Label" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="tagMapping" nillable="true" type="string"></element>
+			<element name="visible" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityDicomDocumentFuzzySearch">
+		<sequence>
+			<element name="dicomStudyFuzzySearch" nillable="true" type="types:DicomStudyFuzzySearch"></element>
+			<element name="documentFuzzySearch" nillable="false" type="types:DocumentFuzzySearch"></element>
+			<element name="entityFuzzySearch" nillable="false" type="types:EntityFuzzySearch"></element>
+			<element name="keywordSearches" nillable="true" type="types:KeywordSearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="keywordFuzzySearches" nillable="true" type="types:KeywordFuzzySearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="maximumResults" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityDicomDocumentFuzzySearchResult">
+		<sequence>
+			<element name="dicomStudy" nillable="false" type="types:DicomStudy"></element>
+			<element name="document" nillable="false" type="types:Document"></element>
+			<element name="documentLtaState" nillable="false" type="types:DocumentLtaState"></element>
+			<element name="entity" nillable="false" type="types:Entity"></element>
+			<element name="keywordInformations" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="organizationalUnit" nillable="false" type="types:OrganizationalUnit"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityFuzzySearch">
+		<sequence>
+			<element name="entityTypeName" nillable="false" type="string"></element>
+			<element name="identifier01" nillable="true" type="string"></element>
+			<element name="identifier02" nillable="true" type="string"></element>
+			<element name="identifier03" nillable="true" type="string"></element>
+			<element name="identifier04" nillable="true" type="string"></element>
+			<element name="identifier05" nillable="true" type="string"></element>
+			<element name="identifier06" nillable="true" type="string"></element>
+			<element name="identifier07" nillable="true" type="string"></element>
+			<element name="identifier08" nillable="true" type="string"></element>
+			<element name="identifier09" nillable="true" type="string"></element>
+			<element name="identifier10" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityGenericDocumentFuzzySearch">
+		<sequence>
+			<element name="documentFuzzySearch" nillable="false" type="types:DocumentFuzzySearch"></element>
+			<element name="entityFuzzySearch" nillable="false" type="types:EntityFuzzySearch"></element>
+			<element name="keywordSearches" nillable="true" type="types:KeywordSearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="keywordFuzzySearches" nillable="true" type="types:KeywordFuzzySearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="maximumResults" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityGenericDocumentFuzzySearchResult">
+		<sequence>
+			<element name="document" nillable="false" type="types:Document"></element>
+			<element name="documentLtaState" nillable="false" type="types:DocumentLtaState"></element>
+			<element name="entity" nillable="false" type="types:Entity"></element>
+			<element name="genericContainer" nillable="false" type="types:GenericContainer"></element>
+			<element name="keywordInformations" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="organizationalUnit" nillable="false" type="types:OrganizationalUnit"></element>
+		</sequence>
+	</complexType>
+	
+	<complexType name="EntityIdentifier">
+		<sequence>
+			<element name="entityDescription" nillable="false" type="types:EntityDescription"></element>
+			<element name="identifier" nillable="false" type="string"/>
+		</sequence>
+	</complexType>
+	<complexType name="EntitySearch">
+		<sequence>
+			<element name="entityTypeName" nillable="false" type="string"></element>
+			<element name="identifier01" nillable="false" type="string"></element>
+			<element name="identifier02" nillable="true" type="string"></element>
+			<element name="identifier03" nillable="true" type="string"></element>
+			<element name="identifier04" nillable="true" type="string"></element>
+			<element name="identifier05" nillable="true" type="string"></element>
+			<element name="identifier06" nillable="true" type="string"></element>
+			<element name="identifier07" nillable="true" type="string"></element>
+			<element name="identifier08" nillable="true" type="string"></element>
+			<element name="identifier09" nillable="true" type="string"></element>
+			<element name="identifier10" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="EntityType">
+		<sequence>
+			<element name="entityIdentifiers" nillable="false" type="types:EntityIdentifier" minOccurs="1" maxOccurs="unbounded"></element>
+			<element name="name" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="FieldType">
+		<sequence>
+			<element name="name" nillable="false" type="string"></element>
+			<element name="refCount" nillable="false" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericFile">
+		<sequence>
+			<element name="applicationId" nillable="true" type="string"></element>
+			<element name="archiveItemName" nillable="false" type="string"></element>
+			<element name="authenticator" nillable="true" type="string"></element>
+			<element name="completionStatus" nillable="true" type="string"></element>
+			<element name="confidentialityStatus" nillable="true" type="string"></element>
+			<element name="contentPresentation" nillable="true" type="string"></element>
+			<element name="creationDate" nillable="true" type="dateTime"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="extension" nillable="true" type="string"></element>
+			<element name="fileId" nillable="true" type="string"></element>
+			<element name="fileName" nillable="false" type="string"></element>
+			<element name="genericContainerPk" nillable="false" type="long"></element>
+			<element name="genericFileUid" nillable="false" type="string"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="interpretationCodes" nillable="true" type="string"></element>
+			<element name="mimeSubtype" nillable="true" type="string"></element>
+			<element name="mimeType" nillable="true" type="string"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="originator" nillable="true" type="string"></element>
+			<element name="practiceSettingCode" nillable="true" type="string"></element>
+			<element name="typeCodingSystemId" nillable="true" type="string"></element>
+			<element name="typeDescription" nillable="true" type="string"></element>
+			<element name="typeId" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericContainer">
+		<sequence>
+			<element name="archiveContainerName" nillable="false" type="string"></element>
+			<element name="codingSystemId" nillable="true" type="string"></element>
+			<element name="containerId" nillable="true" type="string"></element>
+			<element name="documentPk" nillable="false" type="long"></element>
+			<element name="genericContainerUid" nillable="false" type="string"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="insertingHost" nillable="true" type="string"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="numFiles" nillable="false" type="int"></element>
+			<element name="thumbnailPurgingStatus" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericContainerInfo">
+		<sequence>
+			<element name="codingSystemId" nillable="true" type="string"></element>
+			<element name="containerId" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericContainerKeywords">
+		<sequence>
+			<element name="genericContainerPk" nillable="false" type="long"></element>
+			<element name="keywordInformation" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericContainerUpdate">
+		<sequence>
+			<element name="codingSystemId" nillable="false" type="string"></element>
+			<element name="containerId" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericDocumentFuzzySearch">
+		<sequence>
+			<element name="documentFuzzySearch" nillable="false" type="types:DocumentFuzzySearch"></element>
+			<element name="keywordSearches" nillable="true" type="types:KeywordSearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="keywordFuzzySearches" nillable="true" type="types:KeywordFuzzySearch" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="maximumResults" nillable="true" type="long"></element>
+			<element name="patientFuzzySearch" nillable="true" type="types:PatientFuzzySearch"></element>
+			<element name="visitFuzzySearch" nillable="true" type="types:VisitFuzzySearch"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericDocumentFuzzySearchResult">
+		<sequence>
+			<element name="document" nillable="false" type="types:Document"></element>
+			<element name="documentLtaState" nillable="false" type="types:DocumentLtaState"></element>
+			<element name="genericContainer" nillable="false" type="types:GenericContainer"></element>
+			<element name="keywordInformations" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="organizationalUnit" nillable="false" type="types:OrganizationalUnit"></element>
+			<element name="patient" nillable="false" type="types:Patient"></element>
+			<element name="visit" nillable="true" type="types:Visit"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericFileInfo">
+		<sequence>
+			<element name="applicationId" nillable="false" type="string"></element>
+			<element name="archiveFileName" nillable="false" type="string"></element>
+			<element name="authenticator" nillable="true" type="string"></element>
+			<element name="completionStatus" nillable="true" type="string"></element>
+			<element name="confidentialityStatus" nillable="true" type="string"></element>
+			<element name="contentPresentation" nillable="true" type="string"></element>
+			<element name="creationDate" nillable="true" type="dateTime"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="fileId" nillable="false" type="string"></element>
+			<element name="fileName" nillable="false" type="string"></element>
+			<element name="interpretationCodes" nillable="true" type="string"></element>
+			<element name="mimeSubtype" nillable="true" type="string"></element>
+			<element name="mimeType" nillable="true" type="string"></element>
+			<element name="originator" nillable="true" type="string"></element>
+			<element name="practiceSettingCode" nillable="true" type="string"></element>
+			<element name="typeCodingSystemId" nillable="true" type="string"></element>
+			<element name="typeDescription" nillable="true" type="string"></element>
+			<element name="typeId" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericFileKeywords">
+		<sequence>
+			<element name="genericFilePk" nillable="false" type="long"></element>
+			<element name="keywordInformation" nillable="true" type="types:KeywordInformation" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericFileUpdate">
+		<sequence>
+			<element name="authenticator" nillable="true" type="string"></element>
+			<element name="completionStatus" nillable="true" type="string"></element>
+			<element name="confidentialityStatus" nillable="true" type="string"></element>
+			<element name="contentPresentation" nillable="true" type="string"></element>
+			<element name="creationDate" nillable="true" type="dateTime"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="fileName" nillable="false" type="string"></element>
+			<element name="interpretationCodes" nillable="true" type="string"></element>
+			<element name="originator" nillable="true" type="string"></element>
+			<element name="practiceSettingCode" nillable="true" type="string"></element>
+			<element name="typeCodingSystemId" nillable="true" type="string"></element>
+			<element name="typeDescription" nillable="true" type="string"></element>
+			<element name="typeId" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericImportResult">
+		<sequence>
+			<element name="documentPk" nillable="false" type="long"></element>
+			<element name="entityPk" nillable="true" type="long"></element>
+			<element name="genericFilePk" nillable="false" type="long"></element>
+			<element name="patientPk" nillable="true" type="long"></element>
+			<element name="referencePointer" nillable="false" type="string"></element>
+			<element name="visitPk" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="GenericManipulationAttributes">
+		<sequence>
+			<element name="annotation" nillable="true" type="string" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="anonymize" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="brightness" nillable="true" type="double" minOccurs="0"></element>
+			<element name="charset" nillable="true" type="string" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="columns" nillable="true" type="int" minOccurs="0"></element>
+			<element name="contentType" nillable="true" type="string"></element>
+			<element name="contrast" nillable="true" type="double" minOccurs="0"></element>
+			<element name="flipH" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="flipV" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="imageQuality" nillable="true" type="double" minOccurs="0"></element>
+			<element name="invert" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="region" nillable="true" type="double" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="rotate" nillable="true" type="double" minOccurs="0"></element>
+			<element name="rows" nillable="true" type="int" minOccurs="0"></element>
+			<element name="showAnnotations" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="showOrientation" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="textSize" nillable="true" type="int" minOccurs="0"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Keyword">
+		<sequence>
+			<element name="catalogName" type="string" nillable="true"></element>
+			<element name="deprecated" nillable="false" type="boolean"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="parentKeywordPk" nillable="false" type="long"></element>
+			<element name="refCount" nillable="false" type="long"></element>
+			<element name="value" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordAddInformation">
+		<sequence>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordGroupName" nillable="false" type="string"></element>
+			<element name="keywordPath" nillable="true" type="string" minOccurs="0"  maxOccurs="unbounded"></element>
+			<element name="keywordPk" nillable="true" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordDependency">
+		<sequence>
+			<element name="dependingKeywords" nillable="true" type="types:Keyword" minOccurs="1" maxOccurs="unbounded"></element>
+			<element name="determiningKeyword" nillable="false" type="types:Keyword"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordInformation">
+		<sequence>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordPath" nillable="false" type="string" minOccurs="1" maxOccurs="unbounded"></element>
+			<element name="keywordPk" nillable="false" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordField">
+		<sequence>
+			<element name="catalog" nillable="true" type="types:Catalog"></element>
+			<element name="dicomTag" nillable="true" type="string"></element>
+			<element name="displayOrder" nillable="false" type="long"></element>
+			<element name="fieldType" nillable="false" type="types:FieldType"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="keywordLength" nillable="false" type="long"></element>
+			<element name="multiSelect" nillable="false" type="boolean"></element>
+			<element name="required" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordFieldInsert">
+		<sequence>
+			<element name="catalogName" nillable="true" type="string"></element>
+			<element name="dicomTag" nillable="true" type="string"></element>
+			<element name="displayOrder" nillable="false" type="int"></element>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordLength" nillable="false" type="int"></element>
+			<element name="multiSelect" nillable="false" type="boolean"></element>
+			<element name="required" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordFieldUpdate">
+		<sequence>
+			<element name="catalogName" nillable="true" type="string"></element>
+			<element name="dicomTag" nillable="true" type="string"></element>
+			<element name="displayOrder" nillable="false" type="int"></element>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordLength" nillable="false" type="int"></element>
+			<element name="multiSelect" nillable="false" type="boolean"></element>
+			<element name="required" nillable="false" type="boolean"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordGroup">
+		<sequence>
+			<element name="id" type="long" nillable="true"></element>
+			<element name="keywordFields" nillable="true" type="types:KeywordField" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="name" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordGroupSearch">
+		<sequence>
+			<element name="name" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordTree">
+		<sequence>
+			<element name="entries" nillable="true" type="types:KeywordTreeEntry" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordTreeEntry">
+		<sequence>
+			<element name="children" nillable="true" type="types:KeywordTreeEntry" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="deprecated" nillable="false" type="boolean"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="leaf" nillable="false" type="boolean"></element>
+			<element name="refCount" nillable="false" type="long"></element>
+			<element name="value" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordRemoveInformation">
+		<sequence>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordPk" nillable="false" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordSearch">
+		<sequence>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordPk" nillable="false" type="long"></element>
+		</sequence>
+	</complexType>
+	<complexType name="KeywordFuzzySearch">
+		<sequence>
+			<element name="fieldTypeName" nillable="false" type="string"></element>
+			<element name="keywordValue" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Label">
+		<sequence>
+			<element name="language" nillable="false" type="string"></element>
+			<element name="text" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnit">
+		<sequence>
+			<element name="alternateDescription" nillable="true" type="string"></element>
+			<element name="alternateName" nillable="true" type="string"></element>
+			<element name="chainName" nillable="true" type="string"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="name" nillable="false" type="string"></element>
+			<element name="parentOrganizationalUnit" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnitInsert">
+		<sequence>
+			<element name="alternateDescription" nillable="true" type="string"></element>
+			<element name="alternateName" nillable="true" type="string"></element>
+			<element name="chainName" nillable="true" type="string"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="parentOrganizationalUnit" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnitPermission">
+		<sequence>
+			<element name="organizationalUnitName" nillable="false" type="string"></element>
+			<element name="permissions" nillable="false" type="string" minOccurs="1" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnitSearch">
+		<sequence>
+			<element name="alternateDescription" nillable="true" type="string"></element>
+			<element name="alternateName" nillable="true" type="string"></element>
+			<element name="chainName" nillable="true" type="string"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="insertionDateTo" nillable="true" type="dateTime"></element>
+			<element name="insertionDateFrom" nillable="true" type="dateTime"></element>
+			<element name="modificationDateFrom" nillable="true" type="dateTime"></element>
+			<element name="modificationDateTo" nillable="true" type="dateTime"></element>
+			<element name="name" nillable="true" type="string"></element>
+			<element name="parentOrganizationalUnit" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnitTree">
+		<sequence>
+			<element name="entries" nillable="true" type="types:OrganizationalUnitTreeEntry" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnitTreeEntry">
+		<sequence>
+			<element name="alternateDescription" nillable="true" type="string"></element>
+			<element name="alternateName" nillable="true" type="string"></element>
+			<element name="chainName" nillable="true" type="string"></element>
+			<element name="children" nillable="true" type="types:OrganizationalUnitTreeEntry" minOccurs="0" maxOccurs="unbounded"></element>
+			<element name="description" nillable="false" type="string"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="isLeaf" nillable="false" type="boolean"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="name" nillable="false" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="OrganizationalUnitUpdate">
+		<sequence>
+			<element name="alternateDescription" nillable="true" type="string"></element>
+			<element name="alternateName" nillable="true" type="string"></element>
+			<element name="chainName" nillable="true" type="string"></element>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="parentOrganizationalUnit" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Patient">
+		<sequence>
+			<element name="accountNumber" nillable="true" type="string"></element>
+			<element name="alternatePatientId" nillable="true" type="string"></element>
+			<element name="alternatePatientIdAuthority" nillable="true" type="string"></element>
+			<element name="birthDate" nillable="true" type="dateTime"></element>
+			<element name="birthName" nillable="true" type="string"></element>
+			<element name="birthPlace" nillable="true" type="string"></element>
+			<element name="citizenship" nillable="true" type="string"></element>
+			<element name="deathDate" nillable="true" type="dateTime"></element>
+			<element name="deathIndicator" nillable="true" type="boolean"></element>
+			<element name="firstName" nillable="true" type="string"></element>
+			<element name="guarantorAddress" nillable="true" type="string"></element>
+			<element name="guarantorBirthDate" nillable="true" type="dateTime"></element>
+			<element name="guarantorEmployerAddress" nillable="true" type="string"></element>
+			<element name="guarantorEmployerName" nillable="true" type="string"></element>
+			<element name="guarantorName" nillable="true" type="string"></element>
+			<element name="guarantorSsn" nillable="true" type="string"></element>
+			<element name="highQuality" nillable="true" type="boolean"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="ideographicFirstName" nillable="true" type="string"></element>
+			<element name="ideographicLastName" nillable="true" type="string"></element>
+			<element name="ideographicMiddleName" nillable="true" type="string"></element>
+			<element name="ideographicNamePrefix" nillable="true" type="string"></element>
+			<element name="ideographicNameSuffix" nillable="true" type="string"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="lastName" nillable="true" type="string"></element>
+			<element name="maritalStatus" nillable="true" type="string"></element>
+			<element name="middleName" nillable="true" type="string"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="mothersMaidenName" nillable="true" type="string"></element>
+			<element name="multibirth" nillable="true" type="string"></element>
+			<element name="namePrefix" nillable="true" type="string"></element>
+			<element name="nameSuffix" nillable="true" type="string"></element>
+			<element name="nextKinAddress" nillable="true" type="string"></element>
+			<element name="nextKinName" nillable="true" type="string"></element>
+			<element name="nextKinRelationship" nillable="true" type="string"></element>
+			<element name="nextKinTelecommunication" nillable="true" type="string"></element>
+			<element name="numberOfDicomStudies" nillable="false" type="int"></element>
+			<element name="numberOfGenericContainers" nillable="false" type="int"></element>
+			<element name="patientAddress" nillable="true" type="string"></element>
+			<element name="patientId" nillable="false" type="string"></element>
+			<element name="patientIdAuthority" nillable="true" type="string"></element>
+			<element name="phoneticFirstName" nillable="true" type="string"></element>
+			<element name="phoneticLastName" nillable="true" type="string"></element>
+			<element name="phoneticMiddleName" nillable="true" type="string"></element>
+			<element name="phoneticNamePrefix" nillable="true" type="string"></element>
+			<element name="phoneticNameSuffix" nillable="true" type="string"></element>
+			<element name="profession" nillable="true" type="string"></element>
+			<element name="race" nillable="true" type="string"></element>
+			<element name="religion" nillable="true" type="string"></element>
+			<element name="sex" nillable="true" type="string"></element>
+			<element name="telecommunication" nillable="true" type="string"></element>
+			<element name="xadPid" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="PatientFuzzySearch">
+		<sequence>
+			<element name="alternatePatientId" nillable="true" type="string"></element>
+			<element name="birthDateFrom" nillable="true" type="dateTime"></element>
+			<element name="birthDateTo" nillable="true" type="dateTime"></element>
+			<element name="birthName" nillable="true" type="string"></element>
+			<element name="firstName" nillable="true" type="string"></element>
+			<element name="highQualityOnly" nillable="false" type="boolean"></element>
+			<element name="lastName" nillable="true" type="string"></element>
+			<element name="patientId" nillable="true" type="string"></element>
+			<element name="patientIdAuthorities" nillable="true" type="string" minOccurs="1" maxOccurs="unbounded"></element>
+			<element name="sexes" nillable="true" type="string" minOccurs="0" maxOccurs="4"></element>
+			<element name="xadPid" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="PatientSearch">
+		<sequence>
+			<element name="birthDate" nillable="true" type="dateTime"></element>
+			<element name="firstName" nillable="true" type="string"></element>
+			<element name="lastName" nillable="true" type="string"></element>
+			<element name="patientId" nillable="false" type="string"></element>
+			<element name="patientIdAuthority" nillable="true" type="string"></element>
+			<element name="sex" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Role">
+		<sequence>
+			<element name="description" nillable="true" type="string"></element>
+			<element name="name" nillable="true" type="string"></element>
+			<element name="permissions" nillable="true" type="string" minOccurs="0" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+	<complexType name="User">
+		<sequence>
+			<element name="birthDate" nillable="true" type="dateTime"></element>			
+			<element name="domain" nillable="true" type="string"></element>			
+			<element name="emailAddress" nillable="true" type="string"></element>			
+			<element name="employeeId" nillable="true" type="string"></element>			
+			<element name="entryDate" nillable="true" type="dateTime"></element>			
+			<element name="failedLogins" nillable="false" type="int"></element>			
+			<element name="firstName" nillable="false" type="string"></element>			
+			<element name="insertionDate" nillable="false" type="dateTime"></element>			
+			<element name="isActive" nillable="false" type="boolean"></element>			
+			<element name="isAdministrator" nillable="false" type="boolean"></element>			
+			<element name="isDepartmentUser" nillable="false" type="boolean"></element>
+			<element name="isExternallyManaged" nillable="false" type="boolean"></element>			
+			<element name="isPasswordExpired" nillable="false" type="boolean"></element>			
+			<element name="isTemplateUser" nillable="false" type="boolean"></element>			
+			<element name="lastName" nillable="false" type="string"></element>			
+			<element name="login" nillable="false" type="string"></element>			
+			<element name="modificationDate" nillable="false" type="dateTime"></element>			
+			<element name="pager" nillable="true" type="string"></element>			
+			<element name="passwordExpirationDate" nillable="true" type="dateTime"></element>			
+			<element name="salutation" nillable="true" type="string"></element>			
+			<element name="separationDate" nillable="true" type="dateTime"></element>			
+			<element name="telephoneNumber" nillable="true" type="string"></element>			
+			<element name="templateUserDomain" nillable="true" type="string"></element>			
+			<element name="templateUserLogin" nillable="true" type="string"></element>			
+			<element name="title" nillable="true" type="string"></element>			
+		</sequence>
+	</complexType>
+	<complexType name="UserInsert">
+		<sequence>
+			<element name="birthDate" nillable="true" type="dateTime"></element>
+			<element name="emailAddress" nillable="true" type="string"></element>
+			<element name="employeeId" nillable="true" type="string"></element>
+			<element name="entryDate" nillable="true" type="dateTime"></element>
+			<element name="firstName" nillable="false" type="string"></element>
+			<element name="isAdministrator" nillable="false" type="boolean"></element>
+			<element name="isActive" nillable="false" type="boolean"></element>
+			<element name="isDepartmentUser" nillable="false" type="boolean"></element>
+			<element name="isTemplateUser" nillable="false" type="boolean"></element>
+			<element name="lastName" nillable="false" type="string"></element>
+			<element name="pager" nillable="true" type="string"></element>
+			<element name="salutation" nillable="true" type="string"></element>
+			<element name="separationDate" nillable="true" type="dateTime"></element>
+			<element name="telephoneNumber" nillable="true" type="string"></element>
+			<element name="templateUserDomain" nillable="true" type="string"></element>
+			<element name="templateUserLogin" nillable="true" type="string"></element>
+			<element name="title" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="UserSearch">
+		<sequence>
+			<element name="birthDateFrom" nillable="true" type="dateTime"></element>			
+			<element name="birthDateTo" nillable="true" type="dateTime"></element>			
+			<element name="domain" nillable="true" type="string"></element>			
+			<element name="emailAddress" nillable="true" type="string"></element>			
+			<element name="employeeId" nillable="true" type="string"></element>			
+			<element name="entryDateTo" nillable="true" type="dateTime"></element>			
+			<element name="entryDateFrom" nillable="true" type="dateTime"></element>			
+			<element name="firstName" nillable="true" type="string"></element>			
+			<element name="isActive" nillable="true" type="boolean" minOccurs="0"></element>			
+			<element name="isAdministrator" nillable="true" type="boolean" minOccurs="0"></element>			
+			<element name="isDepartmentUser" nillable="true" type="boolean" minOccurs="0"></element>			
+			<element name="isExternallyManaged" nillable="true" type="boolean" minOccurs="0"></element>
+			<element name="isPasswordExpired" nillable="true" type="boolean" minOccurs="0"></element>			
+			<element name="isTemplateUser" nillable="true" type="boolean" minOccurs="0"></element>			
+			<element name="insertionDateFrom" nillable="true" type="dateTime"></element>			
+			<element name="insertionDateTo" nillable="true" type="dateTime"></element>			
+			<element name="lastName" nillable="true" type="string"></element>			
+			<element name="login" nillable="true" type="string"></element>			
+			<element name="modificationDateFrom" nillable="true" type="dateTime"></element>			
+			<element name="modificationDateTo" nillable="true" type="dateTime"></element>			
+			<element name="pager" nillable="true" type="string"></element>			
+			<element name="passwordExpirationDateFrom" nillable="true" type="dateTime"></element>			
+			<element name="passwordExpirationDateTo" nillable="true" type="dateTime"></element>			
+			<element name="salutation" nillable="true" type="string"></element>			
+			<element name="separationDateFrom" nillable="true" type="dateTime"></element>			
+			<element name="separationDateTo" nillable="true" type="dateTime"></element>			
+			<element name="telephoneNumber" nillable="true" type="string"></element>			
+			<element name="templateUserDomain" nillable="true" type="string"></element>
+			<element name="templateUserLogin" nillable="true" type="string"></element>			
+			<element name="title" nillable="true" type="string"></element>			
+		</sequence>
+	</complexType>
+	<complexType name="UserUpdate">
+		<sequence>
+			<element name="birthDate" nillable="true" type="dateTime"></element>
+			<element name="emailAddress" nillable="true" type="string"></element>
+			<element name="employeeId" nillable="true" type="string"></element>
+			<element name="entryDate" nillable="true" type="dateTime"></element>
+			<element name="firstName" nillable="false" type="string"></element>
+			<element name="isAdministrator" nillable="false" type="boolean"></element>
+			<element name="isActive" nillable="false" type="boolean"></element>
+			<element name="isDepartmentUser" nillable="false" type="boolean"></element>
+			<element name="isTemplateUser" nillable="false" type="boolean"></element>
+			<element name="lastName" nillable="false" type="string"></element>
+			<element name="pager" nillable="true" type="string"></element>
+			<element name="salutation" nillable="true" type="string"></element>
+			<element name="separationDate" nillable="true" type="dateTime"></element>
+			<element name="telephoneNumber" nillable="true" type="string"></element>
+			<element name="templateUserDomain" nillable="true" type="string"></element>
+			<element name="templateUserLogin" nillable="true" type="string"></element>
+			<element name="title" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="Visit">
+		<sequence>
+			<element name="admitDateTime" nillable="true" type="dateTime"></element>
+			<element name="admittingDoctor" nillable="true" type="string"></element>
+			<element name="alternateVisitId" nillable="true" type="string"></element>
+			<element name="alternateVisitIdAuthority" nillable="true" type="string"></element>
+			<element name="ambulatoryStatus" nillable="true" type="string"></element>
+			<element name="assignedPatientLocation" nillable="true" type="string"></element>
+			<element name="attendingDoctor" nillable="true" type="string"></element>
+			<element name="consultingDoctor" nillable="true" type="string"></element>
+			<element name="dischargeDateTime" nillable="true" type="dateTime"></element>
+			<element name="dischargeDisposition" nillable="true" type="string"></element>
+			<element name="dischargedToLocation" nillable="true" type="string"></element>
+			<element name="highQuality" nillable="false" type="boolean"></element>
+			<element name="hospitalService" nillable="true" type="string"></element>
+			<element name="id" nillable="false" type="long"></element>
+			<element name="insertionDate" nillable="false" type="dateTime"></element>
+			<element name="modificationDate" nillable="false" type="dateTime"></element>
+			<element name="patientClass" nillable="true" type="string"></element>
+			<element name="patientPk" nillable="false" type="long"></element>
+			<element name="priorPatientLocation" nillable="true" type="string"></element>
+			<element name="referringDoctor" nillable="true" type="string"></element>
+			<element name="servicingFacility" nillable="true" type="string"></element>
+			<element name="temporaryLocation" nillable="true" type="string"></element>
+			<element name="vipIndicator" nillable="true" type="string"></element>
+			<element name="visitId" nillable="true" type="string"></element>
+			<element name="visitIdAuthority" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="VisitSearch">
+		<sequence>
+			<element name="visitId" nillable="true" type="string"></element>
+			<element name="visitIdAuthority" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+	<complexType name="VisitFuzzySearch">
+		<sequence>
+			<element name="admitDateTimeFrom" nillable="true" type="dateTime"></element>
+			<element name="admitDateTimeTo" nillable="true" type="dateTime"></element>
+			<element name="alternateVisitId" nillable="true" type="string"></element>
+			<element name="dischargeDateTimeFrom" nillable="true" type="dateTime"></element>
+			<element name="dischargeDateTimeTo" nillable="true" type="dateTime"></element>
+			<element name="highQualityOnly" nillable="false" type="boolean"></element>
+			<element name="visitId" nillable="true" type="string"></element>
+			<element name="visitIdAuthorities" nillable="true" type="string" minOccurs="1" maxOccurs="unbounded"></element>
+		</sequence>
+	</complexType>
+</schema>

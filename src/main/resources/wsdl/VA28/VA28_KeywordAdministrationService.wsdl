@@ -1,0 +1,1751 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.icoserve.com/VA28_KeywordAdministrationService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults"
+	targetNamespace="http://www.icoserve.com/VA28_KeywordAdministrationService"
+	name="VA28_KeywordAdministrationService">
+
+	<wsdl:documentation>
+		Interface description for the
+		KeywordAdministrationService of the VA28 release.
+		This services
+		provides methods for the administration of field types, keyword
+		groups, catalogs, keywords and
+		keyword dependencies.
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+
+			<xsd:element name="createFieldTypeRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createFieldTypeResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteFieldTypeRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteFieldTypeResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameFieldTypeRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="oldName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="newName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameFieldTypeResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getFieldTypesRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getFieldTypesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:FieldType"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsFieldTypeRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsFieldTypeResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="catalogInsert" nillable="false"
+							type="types:CatalogInsert"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="undeleteCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="undeleteCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="oldName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="newName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="catalogUpdate" nillable="false"
+							type="types:CatalogUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Catalog"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findCatalogsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="catalogSearch" nillable="false"
+							type="types:CatalogSearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findCatalogsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Catalog"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="catalogName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="keywordPath" nillable="false" type="xsd:string"
+							minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="undeleteKeywordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="undeleteKeywordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeKeywordValueRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="newValue" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeKeywordValueResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeKeywordParentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="newParentKeywordPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeKeywordParentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Keyword"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsKeywordPathRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="catalogName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="keywordPath" nillable="false" type="xsd:string"
+							minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsKeywordPathResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsKeywordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsKeywordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordChildrenRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="deep" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordChildrenResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:KeywordTree"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getCatalogChildrenRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="catalogName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="deep" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getCatalogChildrenResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:KeywordTree"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordPathRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordPathResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"
+							minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordGroupRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordGroupResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordGroupRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordGroupResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameKeywordGroupRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="oldName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="newName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renameKeywordGroupResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordGroupRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordGroupResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:KeywordGroup"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsKeywordGroupRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="name" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsKeywordGroupResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findKeywordGroupsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordGroupSearch" nillable="false"
+							type="types:KeywordGroupSearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findKeywordGroupsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:KeywordGroup" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordFieldRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordGroupName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="keywordFieldInsert" nillable="false"
+							type="types:KeywordFieldInsert"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordFieldResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateKeywordFieldRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordFieldPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="keywordFieldUpdate" nillable="false"
+							type="types:KeywordFieldUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateKeywordFieldResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordFieldRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordFieldPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordFieldResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordGroupToOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordGroupName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordGroupToOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordGroupFromOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordGroupName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordGroupFromOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitNamesForKeywordGroupRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordGroupName" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitNamesForKeywordGroupResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordGroupNamesForOrganizationalUnitsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="organizationalUnitNames" nillable="false"
+							type="xsd:string" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordGroupNamesForOrganizationalUnitsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="xsd:string"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordDependencyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="determiningKeywordPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="dependingKeywordPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="createKeywordDependencyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordDependencyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="determiningKeywordPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="dependingKeywordPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteKeywordDependencyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordDependenciesForCatalogRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="catalogName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordDependenciesForCatalogResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:KeywordDependency" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordDependenciesForKeywordRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="determiningKeywordPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordDependenciesForKeywordResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:KeywordDependency"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="createFieldTypeRequest">
+		<wsdl:part name="createFieldTypeRequest" element="types:createFieldTypeRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createFieldTypeResponse">
+		<wsdl:part name="createFieldTypeResponse" element="types:createFieldTypeResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteFieldTypeRequest">
+		<wsdl:part name="deleteFieldTypeRequest" element="types:deleteFieldTypeRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteFieldTypeResponse">
+		<wsdl:part name="deleteFieldTypeResponse" element="types:deleteFieldTypeResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameFieldTypeRequest">
+		<wsdl:part name="renameFieldTypeRequest" element="types:renameFieldTypeRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameFieldTypeResponse">
+		<wsdl:part name="renameFieldTypeResponse" element="types:renameFieldTypeResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getFieldTypesRequest">
+		<wsdl:part name="getFieldTypesRequest" element="types:getFieldTypesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getFieldTypesResponse">
+		<wsdl:part name="getFieldTypesResponse" element="types:getFieldTypesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsFieldTypeRequest">
+		<wsdl:part name="existsFieldTypeRequest" element="types:existsFieldTypeRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsFieldTypeResponse">
+		<wsdl:part name="existsFieldTypeResponse" element="types:existsFieldTypeResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createCatalogRequest">
+		<wsdl:part name="createCatalogRequest" element="types:createCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createCatalogResponse">
+		<wsdl:part name="createCatalogResponse" element="types:createCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteCatalogRequest">
+		<wsdl:part name="deleteCatalogRequest" element="types:deleteCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteCatalogResponse">
+		<wsdl:part name="deleteCatalogResponse" element="types:deleteCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="undeleteCatalogRequest">
+		<wsdl:part name="undeleteCatalogRequest" element="types:undeleteCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="undeleteCatalogResponse">
+		<wsdl:part name="undeleteCatalogResponse" element="types:undeleteCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameCatalogRequest">
+		<wsdl:part name="renameCatalogRequest" element="types:renameCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameCatalogResponse">
+		<wsdl:part name="renameCatalogResponse" element="types:renameCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateCatalogRequest">
+		<wsdl:part name="updateCatalogRequest" element="types:updateCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateCatalogResponse">
+		<wsdl:part name="updateCatalogResponse" element="types:updateCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getCatalogRequest">
+		<wsdl:part name="getCatalogRequest" element="types:getCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getCatalogResponse">
+		<wsdl:part name="getCatalogResponse" element="types:getCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findCatalogsRequest">
+		<wsdl:part name="findCatalogsRequest" element="types:findCatalogsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findCatalogsResponse">
+		<wsdl:part name="findCatalogsResponse" element="types:findCatalogsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsCatalogRequest">
+		<wsdl:part name="existsCatalogRequest" element="types:existsCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsCatalogResponse">
+		<wsdl:part name="existsCatalogResponse" element="types:existsCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordRequest">
+		<wsdl:part name="createKeywordRequest" element="types:createKeywordRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordResponse">
+		<wsdl:part name="createKeywordResponse" element="types:createKeywordResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordRequest">
+		<wsdl:part name="deleteKeywordRequest" element="types:deleteKeywordRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordResponse">
+		<wsdl:part name="deleteKeywordResponse" element="types:deleteKeywordResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="undeleteKeywordRequest">
+		<wsdl:part name="undeleteKeywordRequest" element="types:undeleteKeywordRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="undeleteKeywordResponse">
+		<wsdl:part name="undeleteKeywordResponse" element="types:undeleteKeywordResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeKeywordValueRequest">
+		<wsdl:part name="changeKeywordValueRequest" element="types:changeKeywordValueRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeKeywordValueResponse">
+		<wsdl:part name="changeKeywordValueResponse" element="types:changeKeywordValueResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeKeywordParentRequest">
+		<wsdl:part name="changeKeywordParentRequest" element="types:changeKeywordParentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeKeywordParentResponse">
+		<wsdl:part name="changeKeywordParentResponse" element="types:changeKeywordParentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordRequest">
+		<wsdl:part name="getKeywordRequest" element="types:getKeywordRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordResponse">
+		<wsdl:part name="getKeywordResponse" element="types:getKeywordResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsKeywordPathRequest">
+		<wsdl:part name="existsKeywordPathRequest" element="types:existsKeywordPathRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsKeywordPathResponse">
+		<wsdl:part name="existsKeywordPathResponse" element="types:existsKeywordPathResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsKeywordRequest">
+		<wsdl:part name="existsKeywordRequest" element="types:existsKeywordRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsKeywordResponse">
+		<wsdl:part name="existsKeywordResponse" element="types:existsKeywordResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordChildrenRequest">
+		<wsdl:part name="getKeywordChildrenRequest" element="types:getKeywordChildrenRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordChildrenResponse">
+		<wsdl:part name="getKeywordChildrenResponse" element="types:getKeywordChildrenResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getCatalogChildrenRequest">
+		<wsdl:part name="getCatalogChildrenRequest" element="types:getCatalogChildrenRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getCatalogChildrenResponse">
+		<wsdl:part name="getCatalogChildrenResponse" element="types:getCatalogChildrenResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordPathRequest">
+		<wsdl:part name="getKeywordPathRequest" element="types:getKeywordPathRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordPathResponse">
+		<wsdl:part name="getKeywordPathResponse" element="types:getKeywordPathResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordGroupRequest">
+		<wsdl:part name="createKeywordGroupRequest" element="types:createKeywordGroupRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordGroupResponse">
+		<wsdl:part name="createKeywordGroupResponse" element="types:createKeywordGroupResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordGroupRequest">
+		<wsdl:part name="deleteKeywordGroupRequest" element="types:deleteKeywordGroupRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordGroupResponse">
+		<wsdl:part name="deleteKeywordGroupResponse" element="types:deleteKeywordGroupResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameKeywordGroupRequest">
+		<wsdl:part name="renameKeywordGroupRequest" element="types:renameKeywordGroupRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renameKeywordGroupResponse">
+		<wsdl:part name="renameKeywordGroupResponse" element="types:renameKeywordGroupResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordGroupRequest">
+		<wsdl:part name="getKeywordGroupRequest" element="types:getKeywordGroupRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordGroupResponse">
+		<wsdl:part name="getKeywordGroupResponse" element="types:getKeywordGroupResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsKeywordGroupRequest">
+		<wsdl:part name="existsKeywordGroupRequest" element="types:existsKeywordGroupRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsKeywordGroupResponse">
+		<wsdl:part name="existsKeywordGroupResponse" element="types:existsKeywordGroupResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findKeywordGroupsRequest">
+		<wsdl:part name="findKeywordGroupsRequest" element="types:findKeywordGroupsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findKeywordGroupsResponse">
+		<wsdl:part name="findKeywordGroupsResponse" element="types:findKeywordGroupsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordFieldRequest">
+		<wsdl:part name="createKeywordFieldRequest" element="types:createKeywordFieldRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordFieldResponse">
+		<wsdl:part name="createKeywordFieldResponse" element="types:createKeywordFieldResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateKeywordFieldRequest">
+		<wsdl:part name="updateKeywordFieldRequest" element="types:updateKeywordFieldRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateKeywordFieldResponse">
+		<wsdl:part name="updateKeywordFieldResponse" element="types:updateKeywordFieldResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordFieldRequest">
+		<wsdl:part name="deleteKeywordFieldRequest" element="types:deleteKeywordFieldRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordFieldResponse">
+		<wsdl:part name="deleteKeywordFieldResponse" element="types:deleteKeywordFieldResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordGroupToOrganizationalUnitRequest">
+		<wsdl:part name="addKeywordGroupToOrganizationalUnitRequest"
+			element="types:addKeywordGroupToOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordGroupToOrganizationalUnitResponse">
+		<wsdl:part name="addKeywordGroupToOrganizationalUnitResponse"
+			element="types:addKeywordGroupToOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordGroupFromOrganizationalUnitRequest">
+		<wsdl:part name="removeKeywordGroupFromOrganizationalUnitRequest"
+			element="types:removeKeywordGroupFromOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordGroupFromOrganizationalUnitResponse">
+		<wsdl:part name="removeKeywordGroupFromOrganizationalUnitResponse"
+			element="types:removeKeywordGroupFromOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitNamesForKeywordGroupRequest">
+		<wsdl:part name="getOrganizationalUnitNamesForKeywordGroupRequest"
+			element="types:getOrganizationalUnitNamesForKeywordGroupRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitNamesForKeywordGroupResponse">
+		<wsdl:part name="getOrganizationalUnitNamesForKeywordGroupResponse"
+			element="types:getOrganizationalUnitNamesForKeywordGroupResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordGroupNamesForOrganizationalUnitsRequest">
+		<wsdl:part name="getKeywordGroupNamesForOrganizationalUnitsRequest"
+			element="types:getKeywordGroupNamesForOrganizationalUnitsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordGroupNamesForOrganizationalUnitsResponse">
+		<wsdl:part name="getKeywordGroupNamesForOrganizationalUnitsResponse"
+			element="types:getKeywordGroupNamesForOrganizationalUnitsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordDependencyRequest">
+		<wsdl:part name="createKeywordDependencyRequest" element="types:createKeywordDependencyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="createKeywordDependencyResponse">
+		<wsdl:part name="createKeywordDependencyResponse" element="types:createKeywordDependencyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordDependencyRequest">
+		<wsdl:part name="deleteKeywordDependencyRequest" element="types:deleteKeywordDependencyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteKeywordDependencyResponse">
+		<wsdl:part name="deleteKeywordDependencyResponse" element="types:deleteKeywordDependencyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordDependenciesForCatalogRequest">
+		<wsdl:part name="getKeywordDependenciesForCatalogRequest"
+			element="types:getKeywordDependenciesForCatalogRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordDependenciesForCatalogResponse">
+		<wsdl:part name="getKeywordDependenciesForCatalogResponse"
+			element="types:getKeywordDependenciesForCatalogResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordDependenciesForKeywordRequest">
+		<wsdl:part name="getKeywordDependenciesForKeywordRequest"
+			element="types:getKeywordDependenciesForKeywordRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordDependenciesForKeywordResponse">
+		<wsdl:part name="getKeywordDependenciesForKeywordResponse"
+			element="types:getKeywordDependenciesForKeywordResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="VA28_KeywordAdministrationService">
+		<wsdl:operation name="createFieldType">
+			<wsdl:input message="tns:createFieldTypeRequest"
+				wsaw:Action="urn:createFieldType"></wsdl:input>
+			<wsdl:output message="tns:createFieldTypeResponse"
+				wsaw:Action="urn:createFieldType"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createFieldType"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteFieldType">
+			<wsdl:input message="tns:deleteFieldTypeRequest"
+				wsaw:Action="urn:deleteFieldType"></wsdl:input>
+			<wsdl:output message="tns:deleteFieldTypeResponse"
+				wsaw:Action="urn:deleteFieldType"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteFieldType"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameFieldType">
+			<wsdl:input message="tns:renameFieldTypeRequest"
+				wsaw:Action="urn:renameFieldType"></wsdl:input>
+			<wsdl:output message="tns:renameFieldTypeResponse"
+				wsaw:Action="urn:renameFieldType"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renameFieldType"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getFieldTypes">
+			<wsdl:input message="tns:getFieldTypesRequest"
+				wsaw:Action="urn:getFieldTypes"></wsdl:input>
+			<wsdl:output message="tns:getFieldTypesResponse"
+				wsaw:Action="urn:getFieldTypes"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getFieldTypes"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsFieldType">
+			<wsdl:input message="tns:existsFieldTypeRequest"
+				wsaw:Action="urn:existsFieldType"></wsdl:input>
+			<wsdl:output message="tns:existsFieldTypeResponse"
+				wsaw:Action="urn:existsFieldType"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsFieldType"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createCatalog">
+			<wsdl:input message="tns:createCatalogRequest"
+				wsaw:Action="urn:createCatalog"></wsdl:input>
+			<wsdl:output message="tns:createCatalogResponse"
+				wsaw:Action="urn:createCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteCatalog">
+			<wsdl:input message="tns:deleteCatalogRequest"
+				wsaw:Action="urn:deleteCatalog"></wsdl:input>
+			<wsdl:output message="tns:deleteCatalogResponse"
+				wsaw:Action="urn:deleteCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="undeleteCatalog">
+			<wsdl:input message="tns:undeleteCatalogRequest"
+				wsaw:Action="urn:undeleteCatalog"></wsdl:input>
+			<wsdl:output message="tns:undeleteCatalogResponse"
+				wsaw:Action="urn:undeleteCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:undeleteCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameCatalog">
+			<wsdl:input message="tns:renameCatalogRequest"
+				wsaw:Action="urn:renameCatalog"></wsdl:input>
+			<wsdl:output message="tns:renameCatalogResponse"
+				wsaw:Action="urn:renameCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renameCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateCatalog">
+			<wsdl:input message="tns:updateCatalogRequest"
+				wsaw:Action="urn:updateCatalog"></wsdl:input>
+			<wsdl:output message="tns:updateCatalogResponse"
+				wsaw:Action="urn:updateCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getCatalog">
+			<wsdl:input message="tns:getCatalogRequest" wsaw:Action="urn:getCatalog"></wsdl:input>
+			<wsdl:output message="tns:getCatalogResponse"
+				wsaw:Action="urn:getCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findCatalogs">
+			<wsdl:input message="tns:findCatalogsRequest" wsaw:Action="urn:findCatalogs"></wsdl:input>
+			<wsdl:output message="tns:findCatalogsResponse"
+				wsaw:Action="urn:findCatalogs"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findCatalogs"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsCatalog">
+			<wsdl:input message="tns:existsCatalogRequest"
+				wsaw:Action="urn:existsCatalog"></wsdl:input>
+			<wsdl:output message="tns:existsCatalogResponse"
+				wsaw:Action="urn:existsCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeyword">
+			<wsdl:input message="tns:createKeywordRequest"
+				wsaw:Action="urn:createKeyword"></wsdl:input>
+			<wsdl:output message="tns:createKeywordResponse"
+				wsaw:Action="urn:createKeyword"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createKeyword"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeyword">
+			<wsdl:input message="tns:deleteKeywordRequest"
+				wsaw:Action="urn:deleteKeyword"></wsdl:input>
+			<wsdl:output message="tns:deleteKeywordResponse"
+				wsaw:Action="urn:deleteKeyword"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteKeyword"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="undeleteKeyword">
+			<wsdl:input message="tns:undeleteKeywordRequest"
+				wsaw:Action="urn:undeleteKeyword"></wsdl:input>
+			<wsdl:output message="tns:undeleteKeywordResponse"
+				wsaw:Action="urn:undeleteKeyword"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:undeleteKeyword"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeKeywordValue">
+			<wsdl:input message="tns:changeKeywordValueRequest"
+				wsaw:Action="urn:changeKeywordValue"></wsdl:input>
+			<wsdl:output message="tns:changeKeywordValueResponse"
+				wsaw:Action="urn:changeKeywordValue"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:changeKeywordValue"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeKeywordParent">
+			<wsdl:input message="tns:changeKeywordParentRequest"
+				wsaw:Action="urn:changeKeywordParent"></wsdl:input>
+			<wsdl:output message="tns:changeKeywordParentResponse"
+				wsaw:Action="urn:changeKeywordParent"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:changeKeywordParent"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeyword">
+			<wsdl:input message="tns:getKeywordRequest" wsaw:Action="urn:getKeyword"></wsdl:input>
+			<wsdl:output message="tns:getKeywordResponse"
+				wsaw:Action="urn:getKeyword"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeyword"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsKeywordPath">
+			<wsdl:input message="tns:existsKeywordPathRequest"
+				wsaw:Action="urn:existsKeywordPath"></wsdl:input>
+			<wsdl:output message="tns:existsKeywordPathResponse"
+				wsaw:Action="urn:existsKeywordPath"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsKeywordPath"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsKeyword">
+			<wsdl:input message="tns:existsKeywordRequest"
+				wsaw:Action="urn:existsKeyword"></wsdl:input>
+			<wsdl:output message="tns:existsKeywordResponse"
+				wsaw:Action="urn:existsKeyword"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsKeyword"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordChildren">
+			<wsdl:input message="tns:getKeywordChildrenRequest"
+				wsaw:Action="urn:getKeywordChildren"></wsdl:input>
+			<wsdl:output message="tns:getKeywordChildrenResponse"
+				wsaw:Action="urn:getKeywordChildren"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeywordChildren"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getCatalogChildren">
+			<wsdl:input message="tns:getCatalogChildrenRequest"
+				wsaw:Action="urn:getCatalogChildren"></wsdl:input>
+			<wsdl:output message="tns:getCatalogChildrenResponse"
+				wsaw:Action="urn:getCatalogChildren"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getCatalogChildren"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordPath">
+			<wsdl:input message="tns:getKeywordPathRequest"
+				wsaw:Action="urn:getKeywordPath"></wsdl:input>
+			<wsdl:output message="tns:getKeywordPathResponse"
+				wsaw:Action="urn:getKeywordPath"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeywordPath"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeywordGroup">
+			<wsdl:input message="tns:createKeywordGroupRequest"
+				wsaw:Action="urn:createKeywordGroup"></wsdl:input>
+			<wsdl:output message="tns:createKeywordGroupResponse"
+				wsaw:Action="urn:createKeywordGroup"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createKeywordGroup"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeywordGroup">
+			<wsdl:input message="tns:deleteKeywordGroupRequest"
+				wsaw:Action="urn:deleteKeywordGroup"></wsdl:input>
+			<wsdl:output message="tns:deleteKeywordGroupResponse"
+				wsaw:Action="urn:deleteKeywordGroup"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteKeywordGroup"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameKeywordGroup">
+			<wsdl:input message="tns:renameKeywordGroupRequest"
+				wsaw:Action="urn:renameKeywordGroup"></wsdl:input>
+			<wsdl:output message="tns:renameKeywordGroupResponse"
+				wsaw:Action="urn:renameKeywordGroup"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renameKeywordGroup"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordGroup">
+			<wsdl:input message="tns:getKeywordGroupRequest"
+				wsaw:Action="urn:getKeywordGroup"></wsdl:input>
+			<wsdl:output message="tns:getKeywordGroupResponse"
+				wsaw:Action="urn:getKeywordGroup"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeywordGroup"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsKeywordGroup">
+			<wsdl:input message="tns:existsKeywordGroupRequest"
+				wsaw:Action="urn:existsKeywordGroup"></wsdl:input>
+			<wsdl:output message="tns:existsKeywordGroupResponse"
+				wsaw:Action="urn:existsKeywordGroup"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsKeywordGroup"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findKeywordGroups">
+			<wsdl:input message="tns:findKeywordGroupsRequest"
+				wsaw:Action="urn:findKeywordGroups"></wsdl:input>
+			<wsdl:output message="tns:findKeywordGroupsResponse"
+				wsaw:Action="urn:findKeywordGroups"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findKeywordGroups"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeywordField">
+			<wsdl:input message="tns:createKeywordFieldRequest"
+				wsaw:Action="urn:createKeywordField"></wsdl:input>
+			<wsdl:output message="tns:createKeywordFieldResponse"
+				wsaw:Action="urn:createKeywordField"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createKeywordField"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateKeywordField">
+			<wsdl:input message="tns:updateKeywordFieldRequest"
+				wsaw:Action="urn:updateKeywordField"></wsdl:input>
+			<wsdl:output message="tns:updateKeywordFieldResponse"
+				wsaw:Action="urn:updateKeywordField"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateKeywordField"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeywordField">
+			<wsdl:input message="tns:deleteKeywordFieldRequest"
+				wsaw:Action="urn:deleteKeywordField"></wsdl:input>
+			<wsdl:output message="tns:deleteKeywordFieldResponse"
+				wsaw:Action="urn:deleteKeywordField"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteKeywordField"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordGroupToOrganizationalUnit">
+			<wsdl:input message="tns:addKeywordGroupToOrganizationalUnitRequest"
+				wsaw:Action="urn:addKeywordGroupToOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:addKeywordGroupToOrganizationalUnitResponse"
+				wsaw:Action="urn:addKeywordGroupToOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:addKeywordGroupToOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordGroupFromOrganizationalUnit">
+			<wsdl:input message="tns:removeKeywordGroupFromOrganizationalUnitRequest"
+				wsaw:Action="urn:removeKeywordGroupFromOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:removeKeywordGroupFromOrganizationalUnitResponse"
+				wsaw:Action="urn:removeKeywordGroupFromOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:removeKeywordGroupFromOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitNamesForKeywordGroup">
+			<wsdl:input message="tns:getOrganizationalUnitNamesForKeywordGroupRequest"
+				wsaw:Action="urn:getOrganizationalUnitNamesForKeywordGroup"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitNamesForKeywordGroupResponse"
+				wsaw:Action="urn:getOrganizationalUnitNamesForKeywordGroup"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getOrganizationalUnitNamesForKeywordGroup"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordGroupNamesForOrganizationalUnits">
+			<wsdl:input message="tns:getKeywordGroupNamesForOrganizationalUnitsRequest"
+				wsaw:Action="urn:getKeywordGroupNamesForOrganizationalUnits"></wsdl:input>
+			<wsdl:output message="tns:getKeywordGroupNamesForOrganizationalUnitsResponse"
+				wsaw:Action="urn:getKeywordGroupNamesForOrganizationalUnits"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeywordGroupNamesForOrganizationalUnits"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeywordDependency">
+			<wsdl:input message="tns:createKeywordDependencyRequest"
+				wsaw:Action="urn:createKeywordDependency"></wsdl:input>
+			<wsdl:output message="tns:createKeywordDependencyResponse"
+				wsaw:Action="urn:createKeywordDependency"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:createKeywordDependency"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeywordDependency">
+			<wsdl:input message="tns:deleteKeywordDependencyRequest"
+				wsaw:Action="urn:deleteKeywordDependency"></wsdl:input>
+			<wsdl:output message="tns:deleteKeywordDependencyResponse"
+				wsaw:Action="urn:deleteKeywordDependency"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteKeywordDependency"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordDependenciesForCatalog">
+			<wsdl:input message="tns:getKeywordDependenciesForCatalogRequest"
+				wsaw:Action="urn:getKeywordDependenciesForCatalog"></wsdl:input>
+			<wsdl:output message="tns:getKeywordDependenciesForCatalogResponse"
+				wsaw:Action="urn:getKeywordDependenciesForCatalog"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeywordDependenciesForCatalog"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordDependenciesForKeyword">
+			<wsdl:input message="tns:getKeywordDependenciesForKeywordRequest"
+				wsaw:Action="urn:getKeywordDependenciesForKeyword"></wsdl:input>
+			<wsdl:output message="tns:getKeywordDependenciesForKeywordResponse"
+				wsaw:Action="urn:getKeywordDependenciesForKeyword"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getKeywordDependenciesForKeyword"></wsdl:fault>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_KeywordAdministrationService">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="createFieldType">
+			<soap:operation soapAction="urn:createFieldType"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteFieldType">
+			<soap:operation soapAction="urn:deleteFieldType"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameFieldType">
+			<soap:operation soapAction="urn:renameFieldType"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getFieldTypes">
+			<soap:operation soapAction="urn:getFieldTypes"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsFieldType">
+			<soap:operation soapAction="urn:existsFieldType"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createCatalog">
+			<soap:operation soapAction="urn:createCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteCatalog">
+			<soap:operation soapAction="urn:deleteCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="undeleteCatalog">
+			<soap:operation soapAction="urn:undeleteCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameCatalog">
+			<soap:operation soapAction="urn:renameCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateCatalog">
+			<soap:operation soapAction="urn:updateCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getCatalog">
+			<soap:operation soapAction="urn:getCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findCatalogs">
+			<soap:operation soapAction="urn:findCatalogs"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsCatalog">
+			<soap:operation soapAction="urn:existsCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeyword">
+			<soap:operation soapAction="urn:createKeyword"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeyword">
+			<soap:operation soapAction="urn:deleteKeyword"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="undeleteKeyword">
+			<soap:operation soapAction="urn:undeleteKeyword"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeKeywordValue">
+			<soap:operation soapAction="urn:changeKeywordValue"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeKeywordParent">
+			<soap:operation soapAction="urn:changeKeywordParent"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeyword">
+			<soap:operation soapAction="urn:getKeyword"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsKeywordPath">
+			<soap:operation soapAction="urn:existsKeywordPath"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsKeyword">
+			<soap:operation soapAction="urn:existsKeyword"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordChildren">
+			<soap:operation soapAction="urn:getKeywordChildren"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getCatalogChildren">
+			<soap:operation soapAction="urn:getCatalogKeywords"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordPath">
+			<soap:operation soapAction="urn:getKeywordPath"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeywordGroup">
+			<soap:operation soapAction="urn:createKeywordGroup"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeywordGroup">
+			<soap:operation soapAction="urn:deleteKeywordGroup"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renameKeywordGroup">
+			<soap:operation soapAction="urn:renameKeywordGroup"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordGroup">
+			<soap:operation soapAction="urn:getKeywordGroup"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsKeywordGroup">
+			<soap:operation soapAction="urn:existsKeywordGroup"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findKeywordGroups">
+			<soap:operation soapAction="urn:findKeywordGroups"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeywordField">
+			<soap:operation soapAction="urn:createKeywordField"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateKeywordField">
+			<soap:operation soapAction="urn:updateKeywordField"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeywordField">
+			<soap:operation soapAction="urn:deleteKeywordField"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordGroupToOrganizationalUnit">
+			<soap:operation soapAction="urn:addKeywordGroupToOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordGroupFromOrganizationalUnit">
+			<soap:operation soapAction="urn:removeKeywordGroupFromOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitNamesForKeywordGroup">
+			<soap:operation soapAction="urn:getOrganizationalUnitNamesForKeywordGroup"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordGroupNamesForOrganizationalUnits">
+			<soap:operation soapAction="urn:getKeywordGroupNamesForOrganizationalUnits"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="createKeywordDependency">
+			<soap:operation soapAction="urn:createKeywordDependency"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteKeywordDependency">
+			<soap:operation soapAction="urn:deleteKeywordDependency"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordDependenciesForCatalog">
+			<soap:operation soapAction="urn:getKeywordDependenciesForCatalog"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordDependenciesForKeyword">
+			<soap:operation soapAction="urn:getKeywordDependenciesForKeyword"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_KeywordAdministrationService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address
+				location="https://icoadmin/ws_api/services/VA28/KeywordAdministrationService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

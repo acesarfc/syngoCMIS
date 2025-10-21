@@ -1,0 +1,1137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.icoserve.com/VA28_DocumentManipulationService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults" targetNamespace="http://www.icoserve.com/VA28_DocumentManipulationService"
+	name="VA28_DocumentManipulationService">
+
+	<wsdl:documentation>
+		Interface description for the
+		DocumentManipulationService of the VA28 release.
+		This services provides
+		methods for importing, updating and deleting of documents.
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+
+			<xsd:element name="importGenericFileIntoOrgUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientSearch" nillable="false"
+							type="types:PatientSearch"></xsd:element>
+						<xsd:element name="visitSearch" nillable="true"
+							type="types:VisitSearch"></xsd:element>
+						<xsd:element name="documentInfo" nillable="true"
+							type="types:DocumentInfo"></xsd:element>
+						<xsd:element name="genericContainerInfo" nillable="true"
+							type="types:GenericContainerInfo"></xsd:element>
+						<xsd:element name="genericFileInfo" nillable="false"
+							type="types:GenericFileInfo"></xsd:element>
+						<xsd:element name="data" nillable="false" type="xsd:base64Binary"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importGenericFileIntoOrgUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:GenericImportResult"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importGenericFileForEntityIntoOrgUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entitySearch" nillable="false"
+							type="types:EntitySearch"></xsd:element>
+						<xsd:element name="documentInfo" nillable="true"
+							type="types:DocumentInfo"></xsd:element>
+						<xsd:element name="genericContainerInfo" nillable="true"
+							type="types:GenericContainerInfo"></xsd:element>
+						<xsd:element name="genericFileInfo" nillable="false"
+							type="types:GenericFileInfo"></xsd:element>
+						<xsd:element name="data" nillable="false" type="xsd:base64Binary"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importGenericFileForEntityIntoOrgUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:GenericImportResult"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importDicomImageIntoOrgUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="data" nillable="false" type="xsd:base64Binary"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importDicomImageIntoOrgUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:DicomImportResult"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importDicomImageForEntityIntoOrgUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entitySearch" nillable="false"
+							type="types:EntitySearch"></xsd:element>
+						<xsd:element name="data" nillable="false" type="xsd:base64Binary"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="importDicomImageForEntityIntoOrgUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:DicomImportResult"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="documentUpdate" nillable="false"
+							type="types:DocumentUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="genericContainerUpdate" nillable="false"
+							type="types:GenericContainerUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="genericFileUpdate" nillable="false"
+							type="types:GenericFileUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="dicomStudyUpdate" nillable="false"
+							type="types:DicomStudyUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="dicomStudyUpdate" nillable="false"
+							type="types:DicomSeriesUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="dicomImageUpdate" nillable="false"
+							type="types:DicomImageUpdate"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="updateDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="deletionReasonComment" nillable="false" type="types:DeletionReasonComment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="deletionReasonComment" nillable="false" type="types:DeletionReasonComment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="deletionReasonComment" nillable="false" type="types:DeletionReasonComment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="deletionReasonComment" nillable="false" type="types:DeletionReasonComment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="deleteDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="restoreDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="restoreDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="exportDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="exportDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Attachment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="exportGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="exportGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Attachment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renderDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="manipulationAttributes" nillable="true"
+							type="types:DicomManipulationAttributes"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renderDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Attachment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renderGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="manipulationAttributes" nillable="true"
+							type="types:GenericManipulationAttributes"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="renderGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Attachment"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="exportFilesForReferencePointerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="referencePointer" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="exportFilesForReferencePointerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Attachment"
+							minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="copyDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="copyDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentOrganizationalUnitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="organizationalUnitName" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentOrganizationalUnitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentPatientRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="patientPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentPatientResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentVisitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="VisitPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentVisitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentEntityRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="EntityPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="changeDocumentEntityResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="importGenericFileIntoOrgUnitRequest">
+		<wsdl:part name="importGenericFileIntoOrgUnitRequest"
+			element="types:importGenericFileIntoOrgUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importGenericFileIntoOrgUnitResponse">
+		<wsdl:part name="importGenericFileIntoOrgUnitResponse"
+			element="types:importGenericFileIntoOrgUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importGenericFileForEntityIntoOrgUnitRequest">
+		<wsdl:part name="importGenericFileForEntityIntoOrgUnitRequest"
+			element="types:importGenericFileForEntityIntoOrgUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importGenericFileForEntityIntoOrgUnitResponse">
+		<wsdl:part name="importGenericFileForEntityIntoOrgUnitResponse"
+			element="types:importGenericFileForEntityIntoOrgUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importDicomImageIntoOrgUnitRequest">
+		<wsdl:part name="importDicomImageIntoOrgUnitRequest"
+			element="types:importDicomImageIntoOrgUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importDicomImageIntoOrgUnitResponse">
+		<wsdl:part name="importDicomImageIntoOrgUnitResponse"
+			element="types:importDicomImageIntoOrgUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importDicomImageForEntityIntoOrgUnitRequest">
+		<wsdl:part name="importDicomImageForEntityIntoOrgUnitRequest"
+			element="types:importDicomImageForEntityIntoOrgUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="importDicomImageForEntityIntoOrgUnitResponse">
+		<wsdl:part name="importDicomImageForEntityIntoOrgUnitResponse"
+			element="types:importDicomImageForEntityIntoOrgUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDocumentRequest">
+		<wsdl:part name="updateDocumentRequest" element="types:updateDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDocumentResponse">
+		<wsdl:part name="updateDocumentResponse" element="types:updateDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateGenericContainerRequest">
+		<wsdl:part name="updateGenericContainerRequest" element="types:updateGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateGenericContainerResponse">
+		<wsdl:part name="updateGenericContainerResponse" element="types:updateGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateGenericFileRequest">
+		<wsdl:part name="updateGenericFileRequest" element="types:updateGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateGenericFileResponse">
+		<wsdl:part name="updateGenericFileResponse" element="types:updateGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDicomStudyRequest">
+		<wsdl:part name="updateDicomStudyRequest" element="types:updateDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDicomStudyResponse">
+		<wsdl:part name="updateDicomStudyResponse" element="types:updateDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDicomSeriesRequest">
+		<wsdl:part name="updateDicomSeriesRequest" element="types:updateDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDicomSeriesResponse">
+		<wsdl:part name="updateDicomSeriesResponse" element="types:updateDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDicomImageRequest">
+		<wsdl:part name="updateDicomImageRequest" element="types:updateDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="updateDicomImageResponse">
+		<wsdl:part name="updateDicomImageResponse" element="types:updateDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteDocumentRequest">
+		<wsdl:part name="deleteDocumentRequest" element="types:deleteDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteDocumentResponse">
+		<wsdl:part name="deleteDocumentResponse" element="types:deleteDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteGenericFileRequest">
+		<wsdl:part name="deleteGenericFileRequest" element="types:deleteGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteGenericFileResponse">
+		<wsdl:part name="deleteGenericFileResponse" element="types:deleteGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteDicomSeriesRequest">
+		<wsdl:part name="deleteDicomSeriesRequest" element="types:deleteDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteDicomSeriesResponse">
+		<wsdl:part name="deleteDicomSeriesResponse" element="types:deleteDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteDicomImageRequest">
+		<wsdl:part name="deleteDicomImageRequest" element="types:deleteDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="deleteDicomImageResponse">
+		<wsdl:part name="deleteDicomImageResponse" element="types:deleteDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="restoreDocumentRequest">
+		<wsdl:part name="restoreDocumentRequest" element="types:restoreDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="restoreDocumentResponse">
+		<wsdl:part name="restoreDocumentResponse" element="types:restoreDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="exportDicomImageRequest">
+		<wsdl:part name="exportDicomImageRequest" element="types:exportDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="exportDicomImageResponse">
+		<wsdl:part name="exportDicomImageResponse" element="types:exportDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="exportGenericFileRequest">
+		<wsdl:part name="exportGenericFileRequest" element="types:exportGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="exportGenericFileResponse">
+		<wsdl:part name="exportGenericFileResponse" element="types:exportGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renderDicomImageRequest">
+		<wsdl:part name="renderDicomImageRequest" element="types:renderDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renderDicomImageResponse">
+		<wsdl:part name="renderDicomImageResponse" element="types:renderDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renderGenericFileRequest">
+		<wsdl:part name="renderGenericFileRequest" element="types:renderGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="renderGenericFileResponse">
+		<wsdl:part name="renderGenericFileResponse" element="types:renderGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="exportFilesForReferencePointerRequest">
+		<wsdl:part name="exportFilesForReferencePointerRequest"
+			element="types:exportFilesForReferencePointerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="exportFilesForReferencePointerResponse">
+		<wsdl:part name="exportFilesForReferencePointerResponse"
+			element="types:exportFilesForReferencePointerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="copyDocumentRequest">
+		<wsdl:part name="copyDocumentRequest" element="types:copyDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="copyDocumentResponse">
+		<wsdl:part name="copyDocumentResponse" element="types:copyDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentOrganizationalUnitRequest">
+		<wsdl:part name="changeDocumentOrganizationalUnitRequest"
+			element="types:changeDocumentOrganizationalUnitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentOrganizationalUnitResponse">
+		<wsdl:part name="changeDocumentOrganizationalUnitResponse"
+			element="types:changeDocumentOrganizationalUnitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentPatientRequest">
+		<wsdl:part name="changeDocumentPatientRequest" element="types:changeDocumentPatientRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentPatientResponse">
+		<wsdl:part name="changeDocumentPatientResponse" element="types:changeDocumentPatientResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentVisitRequest">
+		<wsdl:part name="changeDocumentVisitRequest" element="types:changeDocumentVisitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentVisitResponse">
+		<wsdl:part name="changeDocumentVisitResponse" element="types:changeDocumentVisitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentEntityRequest">
+		<wsdl:part name="changeDocumentEntityRequest" element="types:changeDocumentEntityRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="changeDocumentEntityResponse">
+		<wsdl:part name="changeDocumentEntityResponse" element="types:changeDocumentEntityResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="VA28_DocumentManipulationService">
+		<wsdl:operation name="importGenericFileIntoOrgUnit">
+			<wsdl:input message="tns:importGenericFileIntoOrgUnitRequest"
+				wsaw:Action="urn:importGenericFileIntoOrgUnit"></wsdl:input>
+			<wsdl:output message="tns:importGenericFileIntoOrgUnitResponse"
+				wsaw:Action="urn:importGenericFileIntoOrgUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:importGenericFileIntoOrgUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="importDicomImageIntoOrgUnit">
+			<wsdl:input message="tns:importDicomImageIntoOrgUnitRequest"
+				wsaw:Action="urn:importDicomImageIntoOrgUnit"></wsdl:input>
+			<wsdl:output message="tns:importDicomImageIntoOrgUnitResponse"
+				wsaw:Action="urn:importDicomImageIntoOrgUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:importDicomImageIntoOrgUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="importGenericFileForEntityIntoOrgUnit">
+			<wsdl:input message="tns:importGenericFileForEntityIntoOrgUnitRequest"
+				wsaw:Action="urn:importGenericFileForEntityIntoOrgUnit"></wsdl:input>
+			<wsdl:output message="tns:importGenericFileForEntityIntoOrgUnitResponse"
+				wsaw:Action="urn:importGenericFileForEntityIntoOrgUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:importGenericFileForEntityIntoOrgUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="importDicomImageForEntityIntoOrgUnit">
+			<wsdl:input message="tns:importDicomImageForEntityIntoOrgUnitRequest"
+				wsaw:Action="urn:importDicomImageForEntityIntoOrgUnit"></wsdl:input>
+			<wsdl:output message="tns:importDicomImageForEntityIntoOrgUnitResponse"
+				wsaw:Action="urn:importDicomImageForEntityIntoOrgUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:importDicomImageForEntityIntoOrgUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDocument">
+			<wsdl:input message="tns:updateDocumentRequest"
+				wsaw:Action="urn:updateDocument"></wsdl:input>
+			<wsdl:output message="tns:updateDocumentResponse"
+				wsaw:Action="urn:updateDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateGenericContainer">
+			<wsdl:input message="tns:updateGenericContainerRequest"
+				wsaw:Action="urn:updateGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:updateGenericContainerResponse"
+				wsaw:Action="urn:updateGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateGenericFile">
+			<wsdl:input message="tns:updateGenericFileRequest"
+				wsaw:Action="urn:updateGenericFile"></wsdl:input>
+			<wsdl:output message="tns:updateGenericFileResponse"
+				wsaw:Action="urn:updateGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDicomStudy">
+			<wsdl:input message="tns:updateDicomStudyRequest"
+				wsaw:Action="urn:updateDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:updateDicomStudyResponse"
+				wsaw:Action="urn:updateDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDicomSeries">
+			<wsdl:input message="tns:updateDicomSeriesRequest"
+				wsaw:Action="urn:updateDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:updateDicomSeriesResponse"
+				wsaw:Action="urn:updateDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDicomImage">
+			<wsdl:input message="tns:updateDicomImageRequest"
+				wsaw:Action="urn:updateDicomImage"></wsdl:input>
+			<wsdl:output message="tns:updateDicomImageResponse"
+				wsaw:Action="urn:updateDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:updateDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteDocument">
+			<wsdl:input message="tns:deleteDocumentRequest"
+				wsaw:Action="urn:deleteDocument"></wsdl:input>
+			<wsdl:output message="tns:deleteDocumentResponse"
+				wsaw:Action="urn:deleteDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteGenericFile">
+			<wsdl:input message="tns:deleteGenericFileRequest"
+				wsaw:Action="urn:deleteGenericFile"></wsdl:input>
+			<wsdl:output message="tns:deleteGenericFileResponse"
+				wsaw:Action="urn:deleteGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteDicomSeries">
+			<wsdl:input message="tns:deleteDicomSeriesRequest"
+				wsaw:Action="urn:deleteDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:deleteDicomSeriesResponse"
+				wsaw:Action="urn:deleteDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteDicomImage">
+			<wsdl:input message="tns:deleteDicomImageRequest"
+				wsaw:Action="urn:deleteDicomImage"></wsdl:input>
+			<wsdl:output message="tns:deleteDicomImageResponse"
+				wsaw:Action="urn:deleteDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:deleteDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="restoreDocument">
+			<wsdl:input message="tns:restoreDocumentRequest"
+				wsaw:Action="urn:restoreDocument"></wsdl:input>
+			<wsdl:output message="tns:restoreDocumentResponse"
+				wsaw:Action="urn:restoreDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:restoreDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="exportDicomImage">
+			<wsdl:input message="tns:exportDicomImageRequest"
+				wsaw:Action="urn:exportDicomImage"></wsdl:input>
+			<wsdl:output message="tns:exportDicomImageResponse"
+				wsaw:Action="urn:exportDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:exportDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="exportGenericFile">
+			<wsdl:input message="tns:exportGenericFileRequest"
+				wsaw:Action="urn:exportGenericFile"></wsdl:input>
+			<wsdl:output message="tns:exportGenericFileResponse"
+				wsaw:Action="urn:exportGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:exportGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renderDicomImage">
+			<wsdl:input message="tns:renderDicomImageRequest"
+				wsaw:Action="urn:renderDicomImage"></wsdl:input>
+			<wsdl:output message="tns:renderDicomImageResponse"
+				wsaw:Action="urn:renderDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renderDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renderGenericFile">
+			<wsdl:input message="tns:renderGenericFileRequest"
+				wsaw:Action="urn:renderGenericFile"></wsdl:input>
+			<wsdl:output message="tns:renderGenericFileResponse"
+				wsaw:Action="urn:renderGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:renderGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="exportFilesForReferencePointer">
+			<wsdl:input message="tns:exportFilesForReferencePointerRequest"
+				wsaw:Action="urn:exportFilesForReferencePointer"></wsdl:input>
+			<wsdl:output message="tns:exportFilesForReferencePointerResponse"
+				wsaw:Action="urn:exportFilesForReferencePointer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:exportFilesForReferencePointer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="copyDocument">
+			<wsdl:input message="tns:copyDocumentRequest" wsaw:Action="urn:copyDocument"></wsdl:input>
+			<wsdl:output message="tns:copyDocumentResponse"
+				wsaw:Action="urn:copyDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:copyDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentOrganizationalUnit">
+			<wsdl:input message="tns:changeDocumentOrganizationalUnitRequest"
+				wsaw:Action="urn:changeDocumentOrganizationalUnit"></wsdl:input>
+			<wsdl:output message="tns:changeDocumentOrganizationalUnitResponse"
+				wsaw:Action="urn:changeDocumentOrganizationalUnit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:changeDocumentOrganizationalUnit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentPatient">
+			<wsdl:input message="tns:changeDocumentPatientRequest"
+				wsaw:Action="urn:changeDocumentPatient"></wsdl:input>
+			<wsdl:output message="tns:changeDocumentPatientResponse"
+				wsaw:Action="urn:changeDocumentPatient"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:changeDocumentPatient"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentVisit">
+			<wsdl:input message="tns:changeDocumentVisitRequest"
+				wsaw:Action="urn:changeDocumentVisit"></wsdl:input>
+			<wsdl:output message="tns:changeDocumentVisitResponse"
+				wsaw:Action="urn:changeDocumentVisit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:changeDocumentVisit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentEntity">
+			<wsdl:input message="tns:changeDocumentEntityRequest"
+				wsaw:Action="urn:changeDocumentEntity"></wsdl:input>
+			<wsdl:output message="tns:changeDocumentEntityResponse"
+				wsaw:Action="urn:changeDocumentEntity"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:changeDocumentEntity"></wsdl:fault>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_DocumentManipulationService">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="importGenericFileIntoOrgUnit">
+			<soap:operation soapAction="urn:importGenericFileIntoOrgUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="importDicomImageIntoOrgUnit">
+			<soap:operation soapAction="urn:importDicomImageIntoOrgUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="importGenericFileForEntityIntoOrgUnit">
+			<soap:operation soapAction="urn:importGenericFileForEntityIntoOrgUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="importDicomImageForEntityIntoOrgUnit">
+			<soap:operation soapAction="urn:importDicomImageForEntityIntoOrgUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDocument">
+			<soap:operation soapAction="urn:updateDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateGenericContainer">
+			<soap:operation soapAction="urn:updateGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateGenericFile">
+			<soap:operation soapAction="urn:updateGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDicomStudy">
+			<soap:operation soapAction="urn:updateDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDicomSeries">
+			<soap:operation soapAction="urn:updateDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="updateDicomImage">
+			<soap:operation soapAction="urn:updateDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteDocument">
+			<soap:operation soapAction="urn:deleteDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteGenericFile">
+			<soap:operation soapAction="urn:deleteGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteDicomSeries">
+			<soap:operation soapAction="urn:deleteDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="deleteDicomImage">
+			<soap:operation soapAction="urn:deleteDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="restoreDocument">
+			<soap:operation soapAction="urn:restoreDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="exportDicomImage">
+			<soap:operation soapAction="urn:exportDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="exportGenericFile">
+			<soap:operation soapAction="urn:exportGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renderDicomImage">
+			<soap:operation soapAction="urn:renderDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="renderGenericFile">
+			<soap:operation soapAction="urn:renderGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="exportFilesForReferencePointer">
+			<soap:operation soapAction="urn:exportFilesForReferencePointer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="copyDocument">
+			<soap:operation soapAction="urn:copyDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentOrganizationalUnit">
+			<soap:operation soapAction="urn:changeDocumentOrganizationalUnit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentPatient">
+			<soap:operation soapAction="urn:changeDocumentPatient"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentVisit">
+			<soap:operation soapAction="urn:changeDocumentVisit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="changeDocumentEntity">
+			<soap:operation soapAction="urn:changeDocumentEntity"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_DocumentManipulationService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address
+				location="https://icoadmin/ws_api/services/VA28/DocumentManipulationService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

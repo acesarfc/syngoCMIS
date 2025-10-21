@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema"
+		xmlns:types="http://www.icoserve.com/faults" 
+		targetNamespace="http://www.icoserve.com/faults"
+		elementFormDefault="qualified">
+	<annotation>
+		<documentation>
+			Defines the faults used in the webservice_api WSDLs of
+			the	Release VA27.
+		</documentation>
+	</annotation>
+	<complexType name="WsFault">
+		<sequence>
+			<element name="message" nillable="true" type="string"></element>
+			<element name="reason" nillable="true" type="string"></element>
+		</sequence>
+	</complexType>
+</schema>

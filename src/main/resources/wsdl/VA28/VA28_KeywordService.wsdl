@@ -1,0 +1,774 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions
+	xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+	xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+	xmlns:tns="http://www.icoserve.com/VA28_KeywordService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"
+	xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults"
+	targetNamespace="http://www.icoserve.com/VA28_KeywordService"
+	name="VA28_KeywordService">
+
+	<wsdl:documentation>
+		Interface description for the KeywordService of the VA28 release.
+		This services provides methods for add, update and remove operations on document indexes.
+		Furthermore it is possible to browse through visible catalog groups and catalogs.
+	</wsdl:documentation>
+	
+	<wsdl:types>
+		<xsd:schema 
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" 
+			attributeFormDefault="qualified"
+			elementFormDefault="qualified" 
+			targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+			
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+		
+		<xsd:schema 
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" 
+			attributeFormDefault="qualified"
+			elementFormDefault="qualified" 
+			targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+		
+			<xsd:element name="addKeywordsToDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordAddInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordAddInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordAddInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordAddInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+						<xsd:element name="site" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordAddInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="addKeywordsToGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordRemoveInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordRemoveInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordRemoveInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordRemoveInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="keywords" nillable="false" type="types:KeywordRemoveInformation" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="removeKeywordsFromGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForDicomStudiesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPks" nillable="false" type="xsd:long" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForDicomStudiesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:DicomStudyKeywords" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPks" nillable="false" type="xsd:long" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:DicomSeriesKeywords" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForDicomImagesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePks" nillable="false" type="xsd:long" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForDicomImagesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:DicomImageKeywords" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForGenericContainersRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPks" nillable="false" type="xsd:long" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForGenericContainersResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:GenericContainerKeywords" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForGenericFilesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePks" nillable="false" type="xsd:long" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="retrieveKeywordsForGenericFilesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:GenericFileKeywords" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordGroupsRequest">
+				<xsd:complexType>
+					<xsd:sequence></xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordGroupsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:KeywordGroup" minOccurs="0"  maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordChildrenRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="deep" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordChildrenResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:KeywordTree"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>			
+			</xsd:element>
+			<xsd:element name="getCatalogChildrenRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="catalogName" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="deep" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getCatalogChildrenResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:KeywordTree"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>			
+			</xsd:element>
+			<xsd:element name="getKeywordPathRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="keywordPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>				
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getKeywordPathResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string" minOccurs="1" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>				
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="addKeywordsToDicomStudyRequest">
+		<wsdl:part name="addKeywordsToDicomStudyRequest" element="types:addKeywordsToDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToDicomStudyResponse">
+		<wsdl:part name="addKeywordsToDicomStudyResponse" element="types:addKeywordsToDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToDicomSeriesRequest">
+		<wsdl:part name="addKeywordsToDicomSeriesRequest" element="types:addKeywordsToDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToDicomSeriesResponse">
+		<wsdl:part name="addKeywordsToDicomSeriesResponse" element="types:addKeywordsToDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToDicomImageRequest">
+		<wsdl:part name="addKeywordsToDicomImageRequest" element="types:addKeywordsToDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToDicomImageResponse">
+		<wsdl:part name="addKeywordsToDicomImageResponse" element="types:addKeywordsToDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToGenericContainerRequest">
+		<wsdl:part name="addKeywordsToGenericContainerRequest" element="types:addKeywordsToGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToGenericContainerResponse">
+		<wsdl:part name="addKeywordsToGenericContainerResponse" element="types:addKeywordsToGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToGenericFileRequest">
+		<wsdl:part name="addKeywordsToGenericFileRequest" element="types:addKeywordsToGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="addKeywordsToGenericFileResponse">
+		<wsdl:part name="addKeywordsToGenericFileResponse" element="types:addKeywordsToGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromDicomStudyRequest">
+		<wsdl:part name="removeKeywordsFromDicomStudyRequest" element="types:removeKeywordsFromDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromDicomStudyResponse">
+		<wsdl:part name="removeKeywordsFromDicomStudyResponse" element="types:removeKeywordsFromDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromDicomSeriesRequest">
+		<wsdl:part name="removeKeywordsFromDicomSeriesRequest" element="types:removeKeywordsFromDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromDicomSeriesResponse">
+		<wsdl:part name="removeKeywordsFromDicomSeriesResponse" element="types:removeKeywordsFromDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromDicomImageRequest">
+		<wsdl:part name="removeKeywordsFromDicomImageRequest" element="types:removeKeywordsFromDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromDicomImageResponse">
+		<wsdl:part name="removeKeywordsFromDicomImageResponse" element="types:removeKeywordsFromDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromGenericContainerRequest">
+		<wsdl:part name="removeKeywordsFromGenericContainerRequest" element="types:removeKeywordsFromGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromGenericContainerResponse">
+		<wsdl:part name="removeKeywordsFromGenericContainerResponse" element="types:removeKeywordsFromGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromGenericFileRequest">
+		<wsdl:part name="removeKeywordsFromGenericFileRequest" element="types:removeKeywordsFromGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="removeKeywordsFromGenericFileResponse">
+		<wsdl:part name="removeKeywordsFromGenericFileResponse" element="types:removeKeywordsFromGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForDicomStudiesRequest">
+		<wsdl:part name="retrieveKeywordsForDicomStudiesRequest" element="types:retrieveKeywordsForDicomStudiesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForDicomStudiesResponse">
+		<wsdl:part name="retrieveKeywordsForDicomStudiesResponse" element="types:retrieveKeywordsForDicomStudiesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForDicomSeriesRequest">
+		<wsdl:part name="retrieveKeywordsForDicomSeriesRequest" element="types:retrieveKeywordsForDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForDicomSeriesResponse">
+		<wsdl:part name="retrieveKeywordsForDicomSeriesResponse" element="types:retrieveKeywordsForDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForDicomImagesRequest">
+		<wsdl:part name="retrieveKeywordsForDicomImagesRequest" element="types:retrieveKeywordsForDicomImagesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForDicomImagesResponse">
+		<wsdl:part name="retrieveKeywordsForDicomImagesResponse" element="types:retrieveKeywordsForDicomImagesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForGenericContainersRequest">
+		<wsdl:part name="retrieveKeywordsForGenericContainersRequest" element="types:retrieveKeywordsForGenericContainersRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForGenericContainersResponse">
+		<wsdl:part name="retrieveKeywordsForGenericContainersResponse" element="types:retrieveKeywordsForGenericContainersResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForGenericFilesRequest">
+		<wsdl:part name="retrieveKeywordsForGenericFilesRequest" element="types:retrieveKeywordsForGenericFilesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="retrieveKeywordsForGenericFilesResponse">
+		<wsdl:part name="retrieveKeywordsForGenericFilesResponse" element="types:retrieveKeywordsForGenericFilesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordGroupsRequest">
+		<wsdl:part name="getKeywordGroupsRequest" element="types:getKeywordGroupsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordGroupsResponse">
+		<wsdl:part name="getKeywordGroupsResponse" element="types:getKeywordGroupsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordChildrenRequest">
+		<wsdl:part name="getKeywordChildrenRequest" element="types:getKeywordChildrenRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordChildrenResponse">
+		<wsdl:part name="getKeywordChildrenResponse" element="types:getKeywordChildrenResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getCatalogChildrenRequest">
+		<wsdl:part name="getCatalogChildrenRequest" element="types:getCatalogChildrenRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getCatalogChildrenResponse">
+		<wsdl:part name="getCatalogChildrenResponse" element="types:getCatalogChildrenResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordPathRequest">
+		<wsdl:part name="getKeywordPathRequest" element="types:getKeywordPathRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getKeywordPathResponse">
+		<wsdl:part name="getKeywordPathResponse" element="types:getKeywordPathResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="VA28_KeywordService">
+		<wsdl:operation name="addKeywordsToDicomStudy">
+			<wsdl:input message="tns:addKeywordsToDicomStudyRequest" wsaw:Action="urn:addKeywordsToDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:addKeywordsToDicomStudyResponse" wsaw:Action="urn:addKeywordsToDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:addKeywordsToDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToDicomSeries">
+			<wsdl:input message="tns:addKeywordsToDicomSeriesRequest" wsaw:Action="urn:addKeywordsToDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:addKeywordsToDicomSeriesResponse" wsaw:Action="urn:addKeywordsToDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:addKeywordsToDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToDicomImage">
+			<wsdl:input message="tns:addKeywordsToDicomImageRequest" wsaw:Action="urn:addKeywordsToDicomImage"></wsdl:input>
+			<wsdl:output message="tns:addKeywordsToDicomImageResponse" wsaw:Action="urn:addKeywordsToDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:addKeywordsToDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToGenericContainer">
+			<wsdl:input message="tns:addKeywordsToGenericContainerRequest" wsaw:Action="urn:addKeywordsToGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:addKeywordsToGenericContainerResponse" wsaw:Action="urn:addKeywordsToGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:addKeywordsToGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToGenericFile">
+			<wsdl:input message="tns:addKeywordsToGenericFileRequest" wsaw:Action="urn:addKeywordsToGenericFile"></wsdl:input>
+			<wsdl:output message="tns:addKeywordsToGenericFileResponse" wsaw:Action="urn:addKeywordsToGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:addKeywordsToGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromDicomStudy">
+			<wsdl:input message="tns:removeKeywordsFromDicomStudyRequest" wsaw:Action="urn:removeKeywordsFromDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:removeKeywordsFromDicomStudyResponse" wsaw:Action="urn:removeKeywordsFromDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:removeKeywordsFromDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromDicomSeries">
+			<wsdl:input message="tns:removeKeywordsFromDicomSeriesRequest" wsaw:Action="urn:removeKeywordsFromDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:removeKeywordsFromDicomSeriesResponse" wsaw:Action="urn:removeKeywordsFromDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:removeKeywordsFromDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromDicomImage">
+			<wsdl:input message="tns:removeKeywordsFromDicomImageRequest" wsaw:Action="urn:removeKeywordsFromDicomImage"></wsdl:input>
+			<wsdl:output message="tns:removeKeywordsFromDicomImageResponse" wsaw:Action="urn:removeKeywordsFromDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:removeKeywordsFromDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromGenericContainer">
+			<wsdl:input message="tns:removeKeywordsFromGenericContainerRequest" wsaw:Action="urn:removeKeywordsFromGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:removeKeywordsFromGenericContainerResponse" wsaw:Action="urn:removeKeywordsFromGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:removeKeywordsFromGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromGenericFile">
+			<wsdl:input message="tns:removeKeywordsFromGenericFileRequest" wsaw:Action="urn:removeKeywordsFromGenericFile"></wsdl:input>
+			<wsdl:output message="tns:removeKeywordsFromGenericFileResponse" wsaw:Action="urn:removeKeywordsFromGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:removeKeywordsFromGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForDicomStudies">
+			<wsdl:input message="tns:retrieveKeywordsForDicomStudiesRequest" wsaw:Action="urn:retrieveKeywordsForDicomStudies"></wsdl:input>
+			<wsdl:output message="tns:retrieveKeywordsForDicomStudiesResponse" wsaw:Action="urn:retrieveKeywordsForDicomStudies"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:retrieveKeywordsForDicomStudies"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForDicomSeries">
+			<wsdl:input message="tns:retrieveKeywordsForDicomSeriesRequest" wsaw:Action="urn:retrieveKeywordsForDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:retrieveKeywordsForDicomSeriesResponse" wsaw:Action="urn:retrieveKeywordsForDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:retrieveKeywordsForDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForDicomImages">
+			<wsdl:input message="tns:retrieveKeywordsForDicomImagesRequest" wsaw:Action="urn:retrieveKeywordsForDicomImages"></wsdl:input>
+			<wsdl:output message="tns:retrieveKeywordsForDicomImagesResponse" wsaw:Action="urn:retrieveKeywordsForDicomImages"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:retrieveKeywordsForDicomImages"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForGenericContainers">
+			<wsdl:input message="tns:retrieveKeywordsForGenericContainersRequest" wsaw:Action="urn:retrieveKeywordsForGenericContainers"></wsdl:input>
+			<wsdl:output message="tns:retrieveKeywordsForGenericContainersResponse" wsaw:Action="urn:retrieveKeywordsForGenericContainers"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:retrieveKeywordsForGenericContainers"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForGenericFiles">
+			<wsdl:input message="tns:retrieveKeywordsForGenericFilesRequest" wsaw:Action="urn:retrieveKeywordsForGenericFiles"></wsdl:input>
+			<wsdl:output message="tns:retrieveKeywordsForGenericFilesResponse" wsaw:Action="urn:retrieveKeywordsForGenericFiles"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:retrieveKeywordsForGenericFiles"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordGroups">
+			<wsdl:input message="tns:getKeywordGroupsRequest" wsaw:Action="urn:getKeywordGroups"></wsdl:input>
+			<wsdl:output message="tns:getKeywordGroupsResponse" wsaw:Action="urn:getKeywordGroups"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:getKeywordGroups"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordChildren">
+			<wsdl:input message="tns:getKeywordChildrenRequest" wsaw:Action="urn:getKeywordChildren"></wsdl:input>
+			<wsdl:output message="tns:getKeywordChildrenResponse" wsaw:Action="urn:getKeywordChildren"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:getKeywordChildren"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getCatalogChildren">
+			<wsdl:input message="tns:getCatalogChildrenRequest" wsaw:Action="urn:getCatalogChildren"></wsdl:input>
+			<wsdl:output message="tns:getCatalogChildrenResponse" wsaw:Action="urn:getCatalogChildren"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:getCatalogChildren"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordPath">
+			<wsdl:input message="tns:getKeywordPathRequest" wsaw:Action="getKeywordPath"></wsdl:input>
+			<wsdl:output message="tns:getKeywordPathResponse" wsaw:Action="getKeywordPath"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="getKeywordPath"></wsdl:fault>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_KeywordService">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="addKeywordsToDicomStudy">
+			<soap:operation soapAction="urn:addKeywordsToDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToDicomSeries">
+			<soap:operation soapAction="urn:addKeywordsToDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToDicomImage">
+			<soap:operation soapAction="urn:addKeywordsToDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToGenericContainer">
+			<soap:operation soapAction="urn:addKeywordsToGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="addKeywordsToGenericFile">
+			<soap:operation soapAction="urn:addKeywordsToGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromDicomStudy">
+			<soap:operation soapAction="urn:removeKeywordsFromDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromDicomSeries">
+			<soap:operation soapAction="urn:removeKeywordsFromDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromDicomImage">
+			<soap:operation soapAction="urn:removeKeywordsFromDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromGenericContainer">
+			<soap:operation soapAction="urn:removeKeywordsFromGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="removeKeywordsFromGenericFile">
+			<soap:operation soapAction="urn:removeKeywordsFromGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForDicomStudies">
+			<soap:operation soapAction="urn:retrieveKeywordsForDicomStudies"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForDicomSeries">
+			<soap:operation soapAction="urn:retrieveKeywordsForDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForDicomImages">
+			<soap:operation soapAction="urn:retrieveKeywordsForDicomImages"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForGenericContainers">
+			<soap:operation soapAction="urn:retrieveKeywordsForGenericContainers"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="retrieveKeywordsForGenericFiles">
+			<soap:operation soapAction="urn:retrieveKeywordsForGenericFiles"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordGroups">
+			<soap:operation soapAction="urn:getKeywordGroups"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordChildren">
+			<soap:operation soapAction="urn:getKeywordChildren"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getCatalogChildren">
+			<soap:operation soapAction="urn:getCatalogKeywords"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getKeywordPath">
+			<soap:operation soapAction="urn:getKeywordPath"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_KeywordService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address location="https://icoadmin/ws_api/services/VA28/KeywordService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

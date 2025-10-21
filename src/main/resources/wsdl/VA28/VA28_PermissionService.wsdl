@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions
+	xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/"
+	xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/"
+	xmlns:tns="http://www.icoserve.com/VA28_PermissionService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" 
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl"
+	xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults"
+	targetNamespace="http://www.icoserve.com/VA28_PermissionService"
+	name="VA28_PermissionService">
+
+	<wsdl:documentation>
+		Interface description for the PermissionService of the VA28 release.
+		This services provides methods for authentication of a user with its login
+		and password and retrieving its permissions on organizational units.
+	</wsdl:documentation>
+	
+	<wsdl:types>
+		<xsd:schema 
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" 
+			attributeFormDefault="qualified"
+			elementFormDefault="qualified" 
+			targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+			
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+		
+		<xsd:schema 
+			xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" 
+			attributeFormDefault="qualified"
+			elementFormDefault="qualified" 
+			targetNamespace="http://www.icoserve.com/types">
+			
+			<xsd:include schemaLocation="types.xsd" />
+		
+			<xsd:element name="authenticateUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="domain" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="password" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="authenticateUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitPermissionsForUserRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="login" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="domain" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getOrganizationalUnitPermissionsForUserResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:OrganizationalUnitPermission" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	
+	<wsdl:message name="authenticateUserRequest">
+		<wsdl:part name="authenticateUserRequest" element="types:authenticateUserRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="authenticateUserResponse">
+		<wsdl:part name="authenticateUserResponse" element="types:authenticateUserResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitPermissionsForUserRequest">
+		<wsdl:part name="getOrganizationalUnitPermissionsForUserRequest" element="types:getOrganizationalUnitPermissionsForUserRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getOrganizationalUnitPermissionsForUserResponse">
+		<wsdl:part name="getOrganizationalUnitPermissionsForUserResponse" element="types:getOrganizationalUnitPermissionsForUserResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="VA28_PermissionService">
+		<wsdl:operation name="authenticateUser">
+			<wsdl:input message="tns:authenticateUserRequest" wsaw:Action="urn:authenticateUser"></wsdl:input>
+			<wsdl:output message="tns:authenticateUserResponse" wsaw:Action="urn:authenticateUser"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:authenticateUser"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitPermissionsForUser">
+			<wsdl:input message="tns:getOrganizationalUnitPermissionsForUserRequest" wsaw:Action="urn:getOrganizationalUnitPermissionsForUser"></wsdl:input>
+			<wsdl:output message="tns:getOrganizationalUnitPermissionsForUserResponse" wsaw:Action="urn:getOrganizationalUnitPermissionsForUser"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault" wsaw:Action="urn:getOrganizationalUnitPermissionsForUser"></wsdl:fault>		
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_PermissionService">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="authenticateUser">
+			<soap:operation soapAction="urn:authenticateUser"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getOrganizationalUnitPermissionsForUser">
+			<soap:operation soapAction="urn:getOrganizationalUnitPermissionsForUser"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal"/>
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_PermissionService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address location="https://icoadmin/ws_api/services/VA28/PermissionService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>

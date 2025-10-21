@@ -1,0 +1,2290 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+	xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/"
+	xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://www.icoserve.com/VA28_QueryService"
+	xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:types="http://www.icoserve.com/types"
+	xmlns:faults="http://www.icoserve.com/faults" targetNamespace="http://www.icoserve.com/VA28_QueryService"
+	name="VA28_QueryService">
+
+	<wsdl:documentation>
+		Interface description for the QueryService of the
+		VA28 release.
+		This services provides methods for querying of documents,
+		patients, visits and entities.
+		Furthermore it is possible to export
+		documents and files by this service.
+	</wsdl:documentation>
+
+	<wsdl:types>
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:faults="http://www.icoserve.com/faults" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/faults">
+
+			<xsd:include schemaLocation="faults.xsd" />
+
+			<xsd:element name="WsFault" type="faults:WsFault"></xsd:element>
+		</xsd:schema>
+
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+			xmlns:types="http://www.icoserve.com/types" attributeFormDefault="qualified"
+			elementFormDefault="qualified" targetNamespace="http://www.icoserve.com/types">
+
+			<xsd:include schemaLocation="types.xsd" />
+
+			<xsd:element name="findPatientsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientFuzzySearch" nillable="false"
+							type="types:PatientFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findPatientsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Patient"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findPatientRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientSearch" nillable="false"
+							type="types:PatientSearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findPatientResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Patient"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getPatientVisitsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getPatientVisitsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Visit"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findPatientVisitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientId" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="visitSearch" nillable="false"
+							type="types:VisitSearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findPatientVisitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Visit"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findVisitsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="visitFuzzySearch" nillable="false"
+							type="types:VisitFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findVisitsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Visit"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findVisitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="visitSearch" nillable="false"
+							type="types:VisitSearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findVisitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Visit"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findEntitiesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entityFuzzySearch" nillable="false"
+							type="types:EntityFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findEntitiesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Entity"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findEntityRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entitySearch" nillable="false"
+							type="types:EntitySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findEntityResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:Entity"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findDicomDocumentsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomDocumentFuzzySearch" nillable="false"
+							type="types:DicomDocumentFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findDicomDocumentsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:DicomDocumentFuzzySearchResult" minOccurs="0"
+							maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findGenericDocumentsRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericDocumentFuzzySearch"
+							nillable="false" type="types:GenericDocumentFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findGenericDocumentsResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:GenericDocumentFuzzySearchResult" minOccurs="0"
+							maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findDicomDocumentsForEntitiesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entityDicomDocumentFuzzySearch"
+							nillable="false" type="types:EntityDicomDocumentFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findDicomDocumentsForEntitiesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:EntityDicomDocumentFuzzySearchResult" minOccurs="0"
+							maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findGenericDocumentsForEntitiesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entityGenericDocumentFuzzySearch"
+							nillable="false" type="types:EntityGenericDocumentFuzzySearch"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="findGenericDocumentsForEntitiesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:EntityGenericDocumentFuzzySearchResult" minOccurs="0"
+							maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:GenericContainer"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:GenericFile"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:DicomStudy"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false"
+							type="types:DicomSeries"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:DicomImage"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Document"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getPatientRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getPatientResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Patient"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getVisitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="visitPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getVisitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Visit"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getEntityRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entityPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getEntityResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="types:Entity"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomImagesForDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomImagesForDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:DicomImage"
+							minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomSeriesForDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomSeriesForDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:DicomSeries" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomStudyForDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDicomStudyForDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true" type="types:DicomStudy"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericContainerForDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericContainerForDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:GenericContainer"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericFilesForGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="true"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getGenericFilesForGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="true"
+							type="types:GenericFile" minOccurs="0" maxOccurs="unbounded"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsPatientRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsPatientResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsVisitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="visitPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsVisitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsEntityRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entityPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsEntityResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerUid" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFileUid" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="studyInstanceUid" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="seriesInstanceUid" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="sopInstanceUid" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDocumentRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="instanceUid" nillable="false" type="xsd:string"></xsd:element>
+						<xsd:element name="isDicomDocument" nillable="false"
+							type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsUidInDocumentResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsReferencePointerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="referencePointer" nillable="false"
+							type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="existsReferencePointerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="isDocumentOnlineRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="isDocumentOnlineResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:boolean"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getReferencePointerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="documentPk" nillable="false" type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getReferencePointerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getWadoUrlRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getWadoUrlResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getWagoUrlRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getWagoUrlResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForPatientRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="patientPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForPatientResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForEntityRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="entityPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForEntityResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForVisitRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="visitPk" nillable="false" type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForVisitResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForDicomStudyRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomStudyPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForDicomStudyResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForDicomSeriesRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomSeriesPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForDicomSeriesResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForDicomImageRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="dicomImagePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForDicomImageResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForGenericContainerRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericContainerPk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForGenericContainerResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForGenericFileRequest">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="genericFilePk" nillable="false"
+							type="xsd:long"></xsd:element>
+						<xsd:element name="siteName" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="getDirectAccessUrlForGenericFileResponse">
+				<xsd:complexType>
+					<xsd:sequence>
+						<xsd:element name="return" nillable="false" type="xsd:string"></xsd:element>
+					</xsd:sequence>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+	</wsdl:types>
+	<wsdl:message name="findPatientsRequest">
+		<wsdl:part name="findPatientsRequest" element="types:findPatientsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findPatientsResponse">
+		<wsdl:part name="findPatientsResponse" element="types:findPatientsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findPatientRequest">
+		<wsdl:part name="findPatientRequest" element="types:findPatientRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findPatientResponse">
+		<wsdl:part name="findPatientResponse" element="types:findPatientResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getPatientVisitsRequest">
+		<wsdl:part name="getPatientVisitsRequest" element="types:getPatientVisitsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getPatientVisitsResponse">
+		<wsdl:part name="getPatientVisitsResponse" element="types:getPatientVisitsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findPatientVisitRequest">
+		<wsdl:part name="findPatientVisitRequest" element="types:findPatientVisitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findPatientVisitResponse">
+		<wsdl:part name="findPatientVisitResponse" element="types:findPatientVisitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findVisitsRequest">
+		<wsdl:part name="findVisitsRequest" element="types:findVisitsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findVisitsResponse">
+		<wsdl:part name="findVisitsResponse" element="types:findVisitsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findVisitRequest">
+		<wsdl:part name="findVisitResponse" element="types:findVisitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findVisitResponse">
+		<wsdl:part name="findVisitResponse" element="types:findVisitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findEntitiesRequest">
+		<wsdl:part name="findEntitiesResponse" element="types:findEntitiesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findEntitiesResponse">
+		<wsdl:part name="findEntitiesResponse" element="types:findEntitiesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findEntityRequest">
+		<wsdl:part name="findEntityResponse" element="types:findEntityRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findEntityResponse">
+		<wsdl:part name="findEntityResponse" element="types:findEntityResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findGenericDocumentsRequest">
+		<wsdl:part name="findGenericDocumentsRequest" element="types:findGenericDocumentsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findGenericDocumentsResponse">
+		<wsdl:part name="findGenericDocumentsResponse" element="types:findGenericDocumentsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findDicomDocumentsRequest">
+		<wsdl:part name="findDicomDocumentsRequest" element="types:findDicomDocumentsRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findDicomDocumentsResponse">
+		<wsdl:part name="findDicomDocumentsResponse" element="types:findDicomDocumentsResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findGenericDocumentsForEntitiesRequest">
+		<wsdl:part name="findGenericDocumentsForEntitiesRequest"
+			element="types:findGenericDocumentsForEntitiesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findGenericDocumentsForEntitiesResponse">
+		<wsdl:part name="findGenericDocumentsForEntitiesResponse"
+			element="types:findGenericDocumentsForEntitiesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findDicomDocumentsForEntitiesRequest">
+		<wsdl:part name="findDicomDocumentsForEntitiesRequest"
+			element="types:findDicomDocumentsForEntitiesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="findDicomDocumentsForEntitiesResponse">
+		<wsdl:part name="findDicomDocumentsForEntitiesResponse"
+			element="types:findDicomDocumentsForEntitiesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericContainerRequest">
+		<wsdl:part name="getGenericContainerRequest" element="types:getGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericContainerResponse">
+		<wsdl:part name="getGenericContainerResponse" element="types:getGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericFileRequest">
+		<wsdl:part name="getGenericFileRequest" element="types:getGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericFileResponse">
+		<wsdl:part name="getGenericFileResponse" element="types:getGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomStudyRequest">
+		<wsdl:part name="getDicomStudyRequest" element="types:getDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomStudyResponse">
+		<wsdl:part name="getDicomStudyResponse" element="types:getDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomSeriesRequest">
+		<wsdl:part name="getDicomSeriesRequest" element="types:getDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomSeriesResponse">
+		<wsdl:part name="getDicomSeriesResponse" element="types:getDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomImageRequest">
+		<wsdl:part name="getDicomImageRequest" element="types:getDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomImageResponse">
+		<wsdl:part name="getDicomImageResponse" element="types:getDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDocumentRequest">
+		<wsdl:part name="getDocumentRequest" element="types:getDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDocumentResponse">
+		<wsdl:part name="getDocumentResponse" element="types:getDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getPatientRequest">
+		<wsdl:part name="getPatientRequest" element="types:getPatientRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getPatientResponse">
+		<wsdl:part name="getPatientResponse" element="types:getPatientResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getVisitRequest">
+		<wsdl:part name="getVisitRequest" element="types:getVisitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getVisitResponse">
+		<wsdl:part name="getVisitResponse" element="types:getVisitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getEntityRequest">
+		<wsdl:part name="getEntityRequest" element="types:getEntityRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getEntityResponse">
+		<wsdl:part name="getEntityResponse" element="types:getEntityResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomImagesForDicomSeriesRequest">
+		<wsdl:part name="getDicomImagesForDicomSeriesRequest"
+			element="types:getDicomImagesForDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomImagesForDicomSeriesResponse">
+		<wsdl:part name="getDicomImagesForDicomSeriesResponse"
+			element="types:getDicomImagesForDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomSeriesForDicomStudyRequest">
+		<wsdl:part name="getDicomSeriesForDicomStudyRequest"
+			element="types:getDicomSeriesForDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomSeriesForDicomStudyResponse">
+		<wsdl:part name="getDicomSeriesForDicomStudyResponse"
+			element="types:getDicomSeriesForDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomStudyForDocumentRequest">
+		<wsdl:part name="getDicomStudyForDocumentRequest" element="types:getDicomStudyForDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDicomStudyForDocumentResponse">
+		<wsdl:part name="getDicomStudyForDocumentResponse" element="types:getDicomStudyForDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericContainerForDocumentRequest">
+		<wsdl:part name="getGenericContainerForDocumentRequest"
+			element="types:getGenericContainerForDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericContainerForDocumentResponse">
+		<wsdl:part name="getGenericContainerForDocumentResponse"
+			element="types:getGenericContainerForDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericFilesForGenericContainerRequest">
+		<wsdl:part name="getGenericFilesForGenericContainerRequest"
+			element="types:getGenericFilesForGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getGenericFilesForGenericContainerResponse">
+		<wsdl:part name="getGenericFilesForGenericContainerResponse"
+			element="types:getGenericFilesForGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsGenericContainerRequest">
+		<wsdl:part name="existsGenericContainerRequest" element="types:existsGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsGenericContainerResponse">
+		<wsdl:part name="existsGenericContainerResponse" element="types:existsGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsGenericFileRequest">
+		<wsdl:part name="existsGenericFileRequest" element="types:existsGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsGenericFileResponse">
+		<wsdl:part name="existsGenericFileResponse" element="types:existsGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDicomStudyRequest">
+		<wsdl:part name="existsDicomStudyRequest" element="types:existsDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDicomStudyResponse">
+		<wsdl:part name="existsDicomStudyResponse" element="types:existsDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDicomSeriesRequest">
+		<wsdl:part name="existsDicomSeriesRequest" element="types:existsDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDicomSeriesResponse">
+		<wsdl:part name="existsDicomSeriesResponse" element="types:existsDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDicomImageRequest">
+		<wsdl:part name="existsDicomImageRequest" element="types:existsDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDicomImageResponse">
+		<wsdl:part name="existsDicomImageResponse" element="types:existsDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDocumentRequest">
+		<wsdl:part name="existsDocumentRequest" element="types:existsDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsDocumentResponse">
+		<wsdl:part name="existsDocumentResponse" element="types:existsDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsPatientRequest">
+		<wsdl:part name="existsPatientRequest" element="types:existsPatientRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsPatientResponse">
+		<wsdl:part name="existsPatientResponse" element="types:existsPatientResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsVisitRequest">
+		<wsdl:part name="existsVisitRequest" element="types:existsVisitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsVisitResponse">
+		<wsdl:part name="existsVisitResponse" element="types:existsVisitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsEntityRequest">
+		<wsdl:part name="existsEntityRequest" element="types:existsEntityRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsEntityResponse">
+		<wsdl:part name="existsEntityResponse" element="types:existsEntityResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInGenericContainerRequest">
+		<wsdl:part name="existsUidInGenericContainerRequest"
+			element="types:existsUidInGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInGenericContainerResponse">
+		<wsdl:part name="existsUidInGenericContainerResponse"
+			element="types:existsUidInGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInGenericFileRequest">
+		<wsdl:part name="existsUidInGenericFileRequest" element="types:existsUidInGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInGenericFileResponse">
+		<wsdl:part name="existsUidInGenericFileResponse" element="types:existsUidInGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDicomStudyRequest">
+		<wsdl:part name="existsUidInDicomStudyRequest" element="types:existsUidInDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDicomStudyResponse">
+		<wsdl:part name="existsUidInDicomStudyResponse" element="types:existsUidInDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDicomSeriesRequest">
+		<wsdl:part name="existsUidInDicomSeriesRequest" element="types:existsUidInDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDicomSeriesResponse">
+		<wsdl:part name="existsUidInDicomSeriesResponse" element="types:existsUidInDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDicomImageRequest">
+		<wsdl:part name="existsUidInDicomImageRequest" element="types:existsUidInDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDicomImageResponse">
+		<wsdl:part name="existsUidInDicomImageResponse" element="types:existsUidInDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDocumentRequest">
+		<wsdl:part name="existsUidInDocumentRequest" element="types:existsUidInDocumentRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsUidInDocumentResponse">
+		<wsdl:part name="existsUidInDocumentResponse" element="types:existsUidInDocumentResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsReferencePointerRequest">
+		<wsdl:part name="existsReferencePointerRequest" element="types:existsReferencePointerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="existsReferencePointerResponse">
+		<wsdl:part name="existsReferencePointerResponse" element="types:existsReferencePointerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="isDocumentOnlineRequest">
+		<wsdl:part name="isDocumentOnlineRequest" element="types:isDocumentOnlineRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="isDocumentOnlineResponse">
+		<wsdl:part name="isDocumentOnlineResponse" element="types:isDocumentOnlineResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getReferencePointerRequest">
+		<wsdl:part name="getReferencePointerRequest" element="types:getReferencePointerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getReferencePointerResponse">
+		<wsdl:part name="getReferencePointerResponse" element="types:getReferencePointerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getWadoUrlRequest">
+		<wsdl:part name="getWadoUrlRequest" element="types:getWadoUrlRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getWadoUrlResponse">
+		<wsdl:part name="getWadoUrlResponse" element="types:getWadoUrlResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getWagoUrlRequest">
+		<wsdl:part name="getWagoUrlRequest" element="types:getWagoUrlRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getWagoUrlResponse">
+		<wsdl:part name="getWagoUrlResponse" element="types:getWagoUrlResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForPatientRequest">
+		<wsdl:part name="getDirectAccessUrlForPatientRequest"
+			element="types:getDirectAccessUrlForPatientRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForPatientResponse">
+		<wsdl:part name="getDirectAccessUrlForPatientResponse"
+			element="types:getDirectAccessUrlForPatientResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForEntityRequest">
+		<wsdl:part name="getDirectAccessUrlForEntityRequest"
+			element="types:getDirectAccessUrlForEntityRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForEntityResponse">
+		<wsdl:part name="getDirectAccessUrlForEntityResponse"
+			element="types:getDirectAccessUrlForEntityResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForVisitRequest">
+		<wsdl:part name="getDirectAccessUrlForVisitRequest" element="types:getDirectAccessUrlForVisitRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForVisitResponse">
+		<wsdl:part name="getDirectAccessUrlForVisitResponse"
+			element="types:getDirectAccessUrlForVisitResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForDicomStudyRequest">
+		<wsdl:part name="getDirectAccessUrlForDicomStudyRequest"
+			element="types:getDirectAccessUrlForDicomStudyRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForDicomStudyResponse">
+		<wsdl:part name="getDirectAccessUrlForDicomStudyResponse"
+			element="types:getDirectAccessUrlForDicomStudyResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForDicomSeriesRequest">
+		<wsdl:part name="getDirectAccessUrlForDicomSeriesRequest"
+			element="types:getDirectAccessUrlForDicomSeriesRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForDicomSeriesResponse">
+		<wsdl:part name="getDirectAccessUrlForDicomSeriesResponse"
+			element="types:getDirectAccessUrlForDicomSeriesResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForDicomImageRequest">
+		<wsdl:part name="getDirectAccessUrlForDicomImageRequest"
+			element="types:getDirectAccessUrlForDicomImageRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForDicomImageResponse">
+		<wsdl:part name="getDirectAccessUrlForDicomImageResponse"
+			element="types:getDirectAccessUrlForDicomImageResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForGenericContainerRequest">
+		<wsdl:part name="getDirectAccessUrlForGenericContainerRequest"
+			element="types:getDirectAccessUrlForGenericContainerRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForGenericContainerResponse">
+		<wsdl:part name="getDirectAccessUrlForGenericContainerResponse"
+			element="types:getDirectAccessUrlForGenericContainerResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForGenericFileRequest">
+		<wsdl:part name="getDirectAccessUrlForGenericFileRequest"
+			element="types:getDirectAccessUrlForGenericFileRequest"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="getDirectAccessUrlForGenericFileResponse">
+		<wsdl:part name="getDirectAccessUrlForGenericFileResponse"
+			element="types:getDirectAccessUrlForGenericFileResponse"></wsdl:part>
+	</wsdl:message>
+	<wsdl:message name="WsFault">
+		<wsdl:part name="WsFault" element="faults:WsFault"></wsdl:part>
+	</wsdl:message>
+	<wsdl:portType name="VA28_QueryService">
+		<wsdl:operation name="findPatients">
+			<wsdl:input message="tns:findPatientsRequest" wsaw:Action="urn:findPatients"></wsdl:input>
+			<wsdl:output message="tns:findPatientsResponse"
+				wsaw:Action="urn:findPatients"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findPatients"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findPatient">
+			<wsdl:input message="tns:findPatientRequest" wsaw:Action="urn:findPatient"></wsdl:input>
+			<wsdl:output message="tns:findPatientResponse"
+				wsaw:Action="urn:findPatient"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findPatient"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getPatientVisits">
+			<wsdl:input message="tns:getPatientVisitsRequest"
+				wsaw:Action="urn:getPatientVisits"></wsdl:input>
+			<wsdl:output message="tns:getPatientVisitsResponse"
+				wsaw:Action="urn:getPatientVisits"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getPatientVisits"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findPatientVisit">
+			<wsdl:input message="tns:findPatientVisitRequest"
+				wsaw:Action="urn:findPatientVisit"></wsdl:input>
+			<wsdl:output message="tns:findPatientVisitResponse"
+				wsaw:Action="urn:findPatientVisit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findPatientVisit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findVisits">
+			<wsdl:input message="tns:findVisitsRequest" wsaw:Action="urn:findVisits"></wsdl:input>
+			<wsdl:output message="tns:findVisitsResponse"
+				wsaw:Action="urn:findVisits"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findVisits"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findVisit">
+			<wsdl:input message="tns:findVisitRequest" wsaw:Action="urn:findVisit"></wsdl:input>
+			<wsdl:output message="tns:findVisitResponse" wsaw:Action="urn:findVisit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findVisit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findEntities">
+			<wsdl:input message="tns:findEntitiesRequest" wsaw:Action="urn:findEntities"></wsdl:input>
+			<wsdl:output message="tns:findEntitiesResponse"
+				wsaw:Action="urn:findEntities"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findEntities"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findEntity">
+			<wsdl:input message="tns:findEntityRequest" wsaw:Action="urn:findEntity"></wsdl:input>
+			<wsdl:output message="tns:findEntityResponse"
+				wsaw:Action="urn:findEntity"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findEntity"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findGenericDocuments">
+			<wsdl:input message="tns:findGenericDocumentsRequest"
+				wsaw:Action="urn:findGenericDocuments"></wsdl:input>
+			<wsdl:output message="tns:findGenericDocumentsResponse"
+				wsaw:Action="urn:findGenericDocuments"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findGenericDocuments"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findDicomDocuments">
+			<wsdl:input message="tns:findDicomDocumentsRequest"
+				wsaw:Action="urn:findDicomDocuments"></wsdl:input>
+			<wsdl:output message="tns:findDicomDocumentsResponse"
+				wsaw:Action="urn:findDicomDocuments"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findDicomDocuments"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findGenericDocumentsForEntities">
+			<wsdl:input message="tns:findGenericDocumentsForEntitiesRequest"
+				wsaw:Action="urn:findGenericDocumentsForEntities"></wsdl:input>
+			<wsdl:output message="tns:findGenericDocumentsForEntitiesResponse"
+				wsaw:Action="urn:findGenericDocumentsForEntities"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findGenericDocumentsForEntities"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findDicomDocumentsForEntities">
+			<wsdl:input message="tns:findDicomDocumentsForEntitiesRequest"
+				wsaw:Action="urn:findDicomDocumentsForEntities"></wsdl:input>
+			<wsdl:output message="tns:findDicomDocumentsForEntitiesResponse"
+				wsaw:Action="urn:findDicomDocumentsForEntities"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:findDicomDocumentsForEntities"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericContainer">
+			<wsdl:input message="tns:getGenericContainerRequest"
+				wsaw:Action="urn:getGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:getGenericContainerResponse"
+				wsaw:Action="urn:getGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericFile">
+			<wsdl:input message="tns:getGenericFileRequest"
+				wsaw:Action="urn:getGenericFile"></wsdl:input>
+			<wsdl:output message="tns:getGenericFileResponse"
+				wsaw:Action="urn:getGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomStudy">
+			<wsdl:input message="tns:getDicomStudyRequest"
+				wsaw:Action="urn:getDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:getDicomStudyResponse"
+				wsaw:Action="urn:getDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomSeries">
+			<wsdl:input message="tns:getDicomSeriesRequest"
+				wsaw:Action="urn:getDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:getDicomSeriesResponse"
+				wsaw:Action="urn:getDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomImage">
+			<wsdl:input message="tns:getDicomImageRequest"
+				wsaw:Action="urn:getDicomImage"></wsdl:input>
+			<wsdl:output message="tns:getDicomImageResponse"
+				wsaw:Action="urn:getDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDocument">
+			<wsdl:input message="tns:getDocumentRequest" wsaw:Action="urn:getDocument"></wsdl:input>
+			<wsdl:output message="tns:getDocumentResponse"
+				wsaw:Action="urn:getDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getPatient">
+			<wsdl:input message="tns:getPatientRequest" wsaw:Action="urn:getPatient"></wsdl:input>
+			<wsdl:output message="tns:getPatientResponse"
+				wsaw:Action="urn:getPatient"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getPatient"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getVisit">
+			<wsdl:input message="tns:getVisitRequest" wsaw:Action="urn:getVisit"></wsdl:input>
+			<wsdl:output message="tns:getVisitResponse" wsaw:Action="urn:getVisit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getVisit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getEntity">
+			<wsdl:input message="tns:getEntityRequest" wsaw:Action="urn:getEntity"></wsdl:input>
+			<wsdl:output message="tns:getEntityResponse" wsaw:Action="urn:getEntity"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getEntity"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomImagesForDicomSeries">
+			<wsdl:input message="tns:getDicomImagesForDicomSeriesRequest"
+				wsaw:Action="urn:getDicomImagesForDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:getDicomImagesForDicomSeriesResponse"
+				wsaw:Action="urn:getDicomImagesForDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDicomImagesForDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomSeriesForDicomStudy">
+			<wsdl:input message="tns:getDicomSeriesForDicomStudyRequest"
+				wsaw:Action="urn:getDicomSeriesForDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:getDicomSeriesForDicomStudyResponse"
+				wsaw:Action="urn:getDicomSeriesForDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDicomSeriesForDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomStudyForDocument">
+			<wsdl:input message="tns:getDicomStudyForDocumentRequest"
+				wsaw:Action="urn:getDicomStudyForDocument"></wsdl:input>
+			<wsdl:output message="tns:getDicomStudyForDocumentResponse"
+				wsaw:Action="urn:getDicomStudyForDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDicomStudyForDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericContainerForDocument">
+			<wsdl:input message="tns:getGenericContainerForDocumentRequest"
+				wsaw:Action="urn:getGenericContainerForDocument"></wsdl:input>
+			<wsdl:output message="tns:getGenericContainerForDocumentResponse"
+				wsaw:Action="urn:getGenericContainerForDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getGenericContainerForDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericFilesForGenericContainer">
+			<wsdl:input message="tns:getGenericFilesForGenericContainerRequest"
+				wsaw:Action="urn:getGenericFilesForGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:getGenericFilesForGenericContainerResponse"
+				wsaw:Action="urn:getGenericFilesForGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getGenericFilesForGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsGenericContainer">
+			<wsdl:input message="tns:existsGenericContainerRequest"
+				wsaw:Action="urn:existsGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:existsGenericContainerResponse"
+				wsaw:Action="urn:existsGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsGenericFile">
+			<wsdl:input message="tns:existsGenericFileRequest"
+				wsaw:Action="urn:existsGenericFile"></wsdl:input>
+			<wsdl:output message="tns:existsGenericFileResponse"
+				wsaw:Action="urn:existsGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDicomStudy">
+			<wsdl:input message="tns:existsDicomStudyRequest"
+				wsaw:Action="urn:existsDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:existsDicomStudyResponse"
+				wsaw:Action="urn:existsDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDicomSeries">
+			<wsdl:input message="tns:existsDicomSeriesRequest"
+				wsaw:Action="urn:existsDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:existsDicomSeriesResponse"
+				wsaw:Action="urn:existsDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDicomImage">
+			<wsdl:input message="tns:existsDicomImageRequest"
+				wsaw:Action="urn:existsDicomImage"></wsdl:input>
+			<wsdl:output message="tns:existsDicomImageResponse"
+				wsaw:Action="urn:existsDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDocument">
+			<wsdl:input message="tns:existsDocumentRequest"
+				wsaw:Action="urn:existsDocument"></wsdl:input>
+			<wsdl:output message="tns:existsDocumentResponse"
+				wsaw:Action="urn:existsDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsPatient">
+			<wsdl:input message="tns:existsPatientRequest"
+				wsaw:Action="urn:existsPatient"></wsdl:input>
+			<wsdl:output message="tns:existsPatientResponse"
+				wsaw:Action="urn:existsPatient"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsPatient"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsVisit">
+			<wsdl:input message="tns:existsVisitRequest" wsaw:Action="urn:existsVisit"></wsdl:input>
+			<wsdl:output message="tns:existsVisitResponse"
+				wsaw:Action="urn:existsVisit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsVisit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsEntity">
+			<wsdl:input message="tns:existsEntityRequest" wsaw:Action="urn:existsEntity"></wsdl:input>
+			<wsdl:output message="tns:existsEntityResponse"
+				wsaw:Action="urn:existsEntity"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsEntity"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInGenericContainer">
+			<wsdl:input message="tns:existsUidInGenericContainerRequest"
+				wsaw:Action="urn:existsUidInGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:existsUidInGenericContainerResponse"
+				wsaw:Action="urn:existsUidInGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsUidInGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInGenericFile">
+			<wsdl:input message="tns:existsUidInGenericFileRequest"
+				wsaw:Action="urn:existsUidInGenericFile"></wsdl:input>
+			<wsdl:output message="tns:existsUidInGenericFileResponse"
+				wsaw:Action="urn:existsUidInGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsUidInGenericFile"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDicomStudy">
+			<wsdl:input message="tns:existsUidInDicomStudyRequest"
+				wsaw:Action="urn:existsUidInDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:existsUidInDicomStudyResponse"
+				wsaw:Action="urn:existsUidInDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsUidInDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDicomSeries">
+			<wsdl:input message="tns:existsUidInDicomSeriesRequest"
+				wsaw:Action="urn:existsUidInDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:existsUidInDicomSeriesResponse"
+				wsaw:Action="urn:existsUidInDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsUidInDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDicomImage">
+			<wsdl:input message="tns:existsUidInDicomImageRequest"
+				wsaw:Action="urn:existsUidInDicomImage"></wsdl:input>
+			<wsdl:output message="tns:existsUidInDicomImageResponse"
+				wsaw:Action="urn:existsUidInDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsUidInDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDocument">
+			<wsdl:input message="tns:existsUidInDocumentRequest"
+				wsaw:Action="urn:existsUidInDocument"></wsdl:input>
+			<wsdl:output message="tns:existsUidInDocumentResponse"
+				wsaw:Action="urn:existsUidInDocument"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsUidInDocument"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsReferencePointer">
+			<wsdl:input message="tns:existsReferencePointerRequest"
+				wsaw:Action="urn:existsReferencePointer"></wsdl:input>
+			<wsdl:output message="tns:existsReferencePointerResponse"
+				wsaw:Action="urn:existsReferencePointer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:existsReferencePointer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="isDocumentOnline">
+			<wsdl:input message="tns:isDocumentOnlineRequest"
+				wsaw:Action="urn:isDocumentOnline"></wsdl:input>
+			<wsdl:output message="tns:isDocumentOnlineResponse"
+				wsaw:Action="urn:isDocumentOnline"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:isDocumentOnline"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getReferencePointer">
+			<wsdl:input message="tns:getReferencePointerRequest"
+				wsaw:Action="urn:getReferencePointer"></wsdl:input>
+			<wsdl:output message="tns:getReferencePointerResponse"
+				wsaw:Action="urn:getReferencePointer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getReferencePointer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getWadoUrl">
+			<wsdl:input message="tns:getWadoUrlRequest" wsaw:Action="urn:getWadoUrl"></wsdl:input>
+			<wsdl:output message="tns:getWadoUrlResponse"
+				wsaw:Action="urn:getWadoUrl"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getWadoUrl"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getWagoUrl">
+			<wsdl:input message="tns:getWagoUrlRequest" wsaw:Action="urn:getWagoUrl"></wsdl:input>
+			<wsdl:output message="tns:getWagoUrlResponse"
+				wsaw:Action="urn:getWagoUrl"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getWagoUrl"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForPatient">
+			<wsdl:input message="tns:getDirectAccessUrlForPatientRequest"
+				wsaw:Action="urn:getDirectAccessUrlForPatient"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForPatientResponse"
+				wsaw:Action="urn:getDirectAccessUrlForPatient"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForPatient"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForEntity">
+			<wsdl:input message="tns:getDirectAccessUrlForEntityRequest"
+				wsaw:Action="urn:getDirectAccessUrlForEntity"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForEntityResponse"
+				wsaw:Action="urn:getDirectAccessUrlForEntity"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForEntity"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForVisit">
+			<wsdl:input message="tns:getDirectAccessUrlForVisitRequest"
+				wsaw:Action="urn:getDirectAccessUrlForVisit"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForVisitResponse"
+				wsaw:Action="urn:getDirectAccessUrlForVisit"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForVisit"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForDicomStudy">
+			<wsdl:input message="tns:getDirectAccessUrlForDicomStudyRequest"
+				wsaw:Action="urn:getDirectAccessUrlForDicomStudy"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForDicomStudyResponse"
+				wsaw:Action="urn:getDirectAccessUrlForDicomStudy"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForDicomStudy"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForDicomSeries">
+			<wsdl:input message="tns:getDirectAccessUrlForDicomSeriesRequest"
+				wsaw:Action="urn:getDirectAccessUrlForDicomSeries"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForDicomSeriesResponse"
+				wsaw:Action="urn:getDirectAccessUrlForDicomSeries"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForDicomSeries"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForDicomImage">
+			<wsdl:input message="tns:getDirectAccessUrlForDicomImageRequest"
+				wsaw:Action="urn:getDirectAccessUrlForDicomImage"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForDicomImageResponse"
+				wsaw:Action="urn:getDirectAccessUrlForDicomImage"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForDicomImage"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForGenericContainer">
+			<wsdl:input message="tns:getDirectAccessUrlForGenericContainerRequest"
+				wsaw:Action="urn:getDirectAccessUrlForGenericContainer"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForGenericContainerResponse"
+				wsaw:Action="urn:getDirectAccessUrlForGenericContainer"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForGenericContainer"></wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForGenericFile">
+			<wsdl:input message="tns:getDirectAccessUrlForGenericFileRequest"
+				wsaw:Action="urn:getDirectAccessUrlForGenericFile"></wsdl:input>
+			<wsdl:output message="tns:getDirectAccessUrlForGenericFileResponse"
+				wsaw:Action="urn:getDirectAccessUrlForGenericFile"></wsdl:output>
+			<wsdl:fault name="WsFault" message="tns:WsFault"
+				wsaw:Action="urn:getDirectAccessUrlForGenericFile"></wsdl:fault>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="SOAP11Binding" type="tns:VA28_QueryService">
+		<soap:binding style="document"
+			transport="http://schemas.xmlsoap.org/soap/http" />
+		<wsdl:operation name="findPatients">
+			<soap:operation soapAction="urn:findPatients"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findPatient">
+			<soap:operation soapAction="urn:findPatient"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getPatientVisits">
+			<soap:operation soapAction="urn:getPatientVisits"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findPatientVisit">
+			<soap:operation soapAction="urn:findPatientVisit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findVisits">
+			<soap:operation soapAction="urn:findVisits"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findVisit">
+			<soap:operation soapAction="urn:findVisit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findEntities">
+			<soap:operation soapAction="urn:findEntities"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findEntity">
+			<soap:operation soapAction="urn:findEntity"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findGenericDocuments">
+			<soap:operation soapAction="urn:findGenericDocuments"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findDicomDocuments">
+			<soap:operation soapAction="urn:findDicomDocuments"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findGenericDocumentsForEntities">
+			<soap:operation soapAction="urn:findGenericDocumentsForEntities"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="findDicomDocumentsForEntities">
+			<soap:operation soapAction="urn:findDicomDocumentsForEntities"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericContainer">
+			<soap:operation soapAction="urn:getGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericFile">
+			<soap:operation soapAction="urn:getGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomStudy">
+			<soap:operation soapAction="urn:getDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomSeries">
+			<soap:operation soapAction="urn:getDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomImage">
+			<soap:operation soapAction="urn:getDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDocument">
+			<soap:operation soapAction="urn:getDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getPatient">
+			<soap:operation soapAction="urn:getPatient"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getVisit">
+			<soap:operation soapAction="urn:getVisit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getEntity">
+			<soap:operation soapAction="urn:getEntity"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomImagesForDicomSeries">
+			<soap:operation soapAction="urn:getDicomImagesForDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomSeriesForDicomStudy">
+			<soap:operation soapAction="urn:getDicomSeriesForDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDicomStudyForDocument">
+			<soap:operation soapAction="urn:getDicomStudyForDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericContainerForDocument">
+			<soap:operation soapAction="urn:getGenericContainerForDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getGenericFilesForGenericContainer">
+			<soap:operation soapAction="urn:getGenericFilesForGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsGenericContainer">
+			<soap:operation soapAction="urn:existsGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsGenericFile">
+			<soap:operation soapAction="urn:existsGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDicomStudy">
+			<soap:operation soapAction="urn:existsDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDicomSeries">
+			<soap:operation soapAction="urn:existsDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDicomImage">
+			<soap:operation soapAction="urn:existsDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsDocument">
+			<soap:operation soapAction="urn:existsDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsPatient">
+			<soap:operation soapAction="urn:existsPatient"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsVisit">
+			<soap:operation soapAction="urn:existsVisit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsEntity">
+			<soap:operation soapAction="urn:existsEntity"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInGenericContainer">
+			<soap:operation soapAction="urn:existsUidInGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInGenericFile">
+			<soap:operation soapAction="urn:existsUidInGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDicomStudy">
+			<soap:operation soapAction="urn:existsUidInDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDicomSeries">
+			<soap:operation soapAction="urn:existsUidInDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDicomImage">
+			<soap:operation soapAction="urn:existsUidInDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsUidInDocument">
+			<soap:operation soapAction="urn:existsUidInDocument"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="existsReferencePointer">
+			<soap:operation soapAction="urn:existsReferencePointer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="isDocumentOnline">
+			<soap:operation soapAction="urn:isDocumentOnline"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getReferencePointer">
+			<soap:operation soapAction="urn:getReferencePointer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getWadoUrl">
+			<soap:operation soapAction="urn:getWadoUrl"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getWagoUrl">
+			<soap:operation soapAction="urn:getWagoUrl"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForPatient">
+			<soap:operation soapAction="urn:getDirectAccessUrlForPatient"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForEntity">
+			<soap:operation soapAction="urn:getDirectAccessUrlForEntity"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForVisit">
+			<soap:operation soapAction="urn:getDirectAccessUrlForVisit"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForDicomStudy">
+			<soap:operation soapAction="urn:getDirectAccessUrlForDicomStudy"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForDicomSeries">
+			<soap:operation soapAction="urn:getDirectAccessUrlForDicomSeries"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForDicomImage">
+			<soap:operation soapAction="urn:getDirectAccessUrlForDicomImage"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForGenericContainer">
+			<soap:operation soapAction="urn:getDirectAccessUrlForGenericContainer"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+		<wsdl:operation name="getDirectAccessUrlForGenericFile">
+			<soap:operation soapAction="urn:getDirectAccessUrlForGenericFile"></soap:operation>
+			<wsdl:input>
+				<soap:body use="literal" />
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal" />
+			</wsdl:output>
+			<wsdl:fault name="WsFault">
+				<soap:fault name="WsFault" use="literal" />
+			</wsdl:fault>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="VA28_QueryService">
+		<wsdl:port name="SOAP11Port" binding="tns:SOAP11Binding">
+			<soap:address location="https://icoadmin/ws_api/services/VA28/QueryService" />
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>
